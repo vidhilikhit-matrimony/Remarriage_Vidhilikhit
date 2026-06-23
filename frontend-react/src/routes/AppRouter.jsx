@@ -6,7 +6,7 @@ import { getCurrentUser, clearNotification } from '../services/authService';
 import { updateUser } from '../redux/slices/authSlice';
 
 // Pages
-import Home from '../pages/Home';
+import Homepage from '../pages/Homepage';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -132,10 +132,10 @@ const AppRouter = () => {
   return (
     <BrowserRouter>
       <RouteChangeListener />
-      <SubscriptionWarningModal />
+      {/* <SubscriptionWarningModal /> */}
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Homepage />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/help-faq" element={<HelpFaq />} />

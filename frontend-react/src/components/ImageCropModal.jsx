@@ -130,7 +130,7 @@ const ImageCropModal = ({ imageSrc, fileName, onConfirm, onCancel }) => {
                         step={0.01}
                         value={zoom}
                         onChange={(e) => setZoom(Number(e.target.value))}
-                        className="w-full accent-primary-500 cursor-pointer"
+                        className="w-full accent-brand-indigo cursor-pointer"
                     />
                     <ZoomIn className="w-4 h-4 text-slate-400 flex-shrink-0" />
                 </div>

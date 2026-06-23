@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Mail, Phone, ChevronLeft } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import BgImg from '../assets/hero_wedding.png';
 
 const STYLES = `
 .bg-mandala-pattern {
@@ -16,12 +17,21 @@ export default function PrivacyPolicy() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
 
     return (
-        <div className="min-h-screen bg-[#FAF8F5] font-sans text-[#2A2321] selection:bg-primary-600 selection:text-white bg-mandala-pattern">
+        <div className="min-h-screen font-sans text-slate-900 selection:bg-brand-indigo selection:text-white relative">
             <style>{STYLES}</style>
 
+            {/* Elegant backdrop watermark/photo and background color */}
+            <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden bg-mandala-pattern">
+                <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+            </div>
+
             {/* Header */}
-            <div className="fixed top-0 left-0 right-0 z-[90] flex items-center px-4 sm:px-6 py-4 bg-white border-b border-[#E8E2D9] shadow-sm">
-                <button onClick={() => navigate('/')} className="flex items-center gap-2 text-[#5A524D] hover:text-primary-600 font-bold text-sm transition-colors">
+            <div className="fixed top-0 left-0 right-0 z-[90] flex items-center px-4 sm:px-6 py-4 bg-brand-cream/95 backdrop-blur-md border-b border-slate-200/50 overflow-hidden shadow-sm">
+                {/* Header background photo watermark */}
+                <div className="absolute inset-0 pointer-events-none -z-10 opacity-[0.08] select-none">
+                    <img src={BgImg} alt="" className="w-full h-full object-cover" />
+                </div>
+                <button onClick={() => navigate('/')} className="flex items-center gap-2 text-slate-500 hover:text-brand-indigo font-bold text-sm transition-colors relative z-10">
                     <ChevronLeft className="w-5 h-5" /> Back to Home
                 </button>
             </div>
@@ -30,64 +40,64 @@ export default function PrivacyPolicy() {
 
                 {/* Header */}
                 <div className="text-center space-y-4 mb-16">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 mb-2 block">Legal & Privacy</span>
-                    <h1 className="text-4xl sm:text-5xl font-extrabold text-[#2A2321] font-serif mb-6">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-indigo mb-2 block">Legal & Privacy</span>
+                    <h1 className="text-4xl sm:text-5xl font-black text-slate-900 font-serif mb-6">
                         Privacy Policy
                     </h1>
-                    <p className="text-lg text-[#5A524D] leading-relaxed max-w-2xl mx-auto">
+                    <p className="text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
                         At VidhiLikhit, we value your trust and are committed to protecting your personal information.
                         This Privacy Policy explains how we collect, use, and safeguard your data.
                     </p>
                 </div>
 
-                <div className="bg-white rounded-xl border border-[#E8E2D9] premium-shadow overflow-hidden border-t-8 border-t-primary-600">
+                <div className="bg-white rounded-3xl border border-slate-200 premium-shadow overflow-hidden border-t-8 border-t-brand-indigo">
                     {/* Section 1 */}
-                    <div className="p-8 border-b border-[#E8E2D9]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">01.</span> Information We Collect
+                    <div className="p-8 border-b border-slate-200">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">01.</span> Information We Collect
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 We collect personal information provided by users during registration, such as:
                             </p>
-                            <ul className="list-disc ml-6 text-[#5A524D] space-y-2 leading-relaxed">
+                            <ul className="list-disc ml-6 text-slate-600 font-medium space-y-2 leading-relaxed">
                                 <li>Full name, gender, age, and contact details.</li>
                                 <li>Profile photos, education, occupation, and family details.</li>
                                 <li>Payment details (for verification purposes only).</li>
                             </ul>
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 We may also collect non-personal data like browser type, device info, and usage statistics to improve our services.
                             </p>
                         </div>
                     </div>
 
                     {/* Section 2 */}
-                    <div className="p-8 border-b border-[#E8E2D9] bg-[#FAF8F5]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">02.</span> How We Use Your Information
+                    <div className="p-8 border-b border-slate-200 bg-brand-cream">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">02.</span> How We Use Your Information
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">Your information is used to:</p>
-                            <ul className="list-disc ml-6 text-[#5A524D] space-y-2 leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">Your information is used to:</p>
+                            <ul className="list-disc ml-6 text-slate-600 font-medium space-y-2 leading-relaxed">
                                 <li>Create and manage user profiles.</li>
                                 <li>Verify payments and issue Access Tokens.</li>
                                 <li>Connect suitable matches within the platform.</li>
                                 <li>Communicate updates, offers, and important notices.</li>
                                 <li>Improve security, performance, and overall user experience.</li>
                             </ul>
-                            <p className="text-[#2A2321] font-medium mt-4">
+                            <p className="text-slate-900 font-bold mt-4">
                                 We do not sell or rent your personal data to anyone.
                             </p>
                         </div>
                     </div>
 
                     {/* Section 3 */}
-                    <div className="p-8 border-b border-[#E8E2D9]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">03.</span> Data Storage & Security
+                    <div className="p-8 border-b border-slate-200">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">03.</span> Data Storage & Security
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 All user data is stored securely in our internal database.
                                 We use strong security measures to protect your personal information.
                                 However, users are advised to keep their login and token details private to avoid unauthorized access.
@@ -96,12 +106,12 @@ export default function PrivacyPolicy() {
                     </div>
 
                     {/* Section 4 */}
-                    <div className="p-8 border-b border-[#E8E2D9] bg-[#FAF8F5]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">04.</span> Data Deletion & User Rights
+                    <div className="p-8 border-b border-slate-200 bg-brand-cream">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">04.</span> Data Deletion & User Rights
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 Users can request deletion or modification of their own profile or data anytime by contacting our support team.
                                 Once verified, the requested data will be removed from our database within a reasonable time frame.
                             </p>
@@ -109,12 +119,12 @@ export default function PrivacyPolicy() {
                     </div>
 
                     {/* Section 5 */}
-                    <div className="p-8 border-b border-[#E8E2D9]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">05.</span> Information Accuracy
+                    <div className="p-8 border-b border-slate-200">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">05.</span> Information Accuracy
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 All details and photos uploaded on the platform are provided voluntarily by the user or their family/relatives.
                                 VidhiLikhit is not responsible for any false, incomplete, or misleading information provided by users.
                             </p>
@@ -122,12 +132,12 @@ export default function PrivacyPolicy() {
                     </div>
 
                     {/* Section 6 */}
-                    <div className="p-8 border-b border-[#E8E2D9] bg-[#FAF8F5]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">06.</span> Policy Updates
+                    <div className="p-8 border-b border-slate-200 bg-brand-cream">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">06.</span> Policy Updates
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 VidhiLikhit reserves the right to modify or update this Privacy Policy at any time.
                                 Any significant changes will be communicated through our website or official channels.
                             </p>
@@ -135,20 +145,20 @@ export default function PrivacyPolicy() {
                     </div>
 
                     {/* Section 7 */}
-                    <div className="p-8 border-b border-[#E8E2D9]">
-                        <h2 className="text-2xl font-bold font-serif text-[#2A2321] mb-4 flex items-center gap-3">
-                            <span className="text-primary-600 text-sm">07.</span> Legal Jurisdiction
+                    <div className="p-8 border-b border-slate-200">
+                        <h2 className="text-2xl font-black font-serif text-slate-900 mb-4 flex items-center gap-3">
+                            <span className="text-brand-indigo text-sm">07.</span> Legal Jurisdiction
                         </h2>
                         <div className="space-y-4 pl-8">
-                            <p className="text-[#5A524D] leading-relaxed">
+                            <p className="text-slate-600 font-medium leading-relaxed">
                                 Any disputes or legal matters related to this Privacy Policy will fall under the jurisdiction of Kalaburagi Judicial Authority only.
                             </p>
                         </div>
                     </div>
 
                     {/* Contact Section */}
-                    <div className="p-10 bg-[#2A2321] text-white text-center">
-                        <h2 className="text-2xl font-bold font-serif text-white mb-2">
+                    <div className="p-10 bg-slate-900 text-white text-center">
+                        <h2 className="text-2xl font-black font-serif text-white mb-2">
                             Contact Us
                         </h2>
                         <p className="text-gray-400 mb-8 max-w-xl mx-auto">
@@ -156,13 +166,13 @@ export default function PrivacyPolicy() {
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                            <div className="flex items-center gap-3 text-white bg-white/10 px-6 py-3 rounded-md border border-white/20">
-                                <Mail className="w-5 h-5 text-primary-600" />
-                                <span className="text-sm tracking-wide">support@vidhilikhit.com</span>
+                            <div className="flex items-center gap-3 text-white bg-white/10 px-6 py-3 rounded-xl border border-white/20">
+                                <Mail className="w-5 h-5 text-brand-teal" />
+                                <span className="text-sm tracking-wide font-bold">support@vidhilikhit.com</span>
                             </div>
-                            <div className="flex items-center gap-3 text-white bg-white/10 px-6 py-3 rounded-md border border-white/20">
-                                <Phone className="w-5 h-5 text-primary-600" />
-                                <span className="text-sm tracking-wide">+91-81236 56445</span>
+                            <div className="flex items-center gap-3 text-white bg-white/10 px-6 py-3 rounded-xl border border-white/20">
+                                <Phone className="w-5 h-5 text-brand-teal" />
+                                <span className="text-sm tracking-wide font-bold">+91-81236 56445</span>
                             </div>
                         </div>
                     </div>

@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { QrCode, Upload, Check, Loader2, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
 import api from '../services/api';
 import qrCodeImg from '../assets/payment-qr.jpeg';
+import BgImg from '../assets/hero_wedding.png';
 
 
 const Payment = () => {
@@ -111,40 +112,52 @@ const Payment = () => {
 
     if (loadingPlans) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900">
-                <Loader2 className="w-10 h-10 animate-spin text-primary-500" />
+            <div className="min-h-screen flex items-center justify-center relative">
+                {/* Elegant backdrop watermark/photo and background color */}
+                <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
+                    <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+                </div>
+                <Loader2 className="w-10 h-10 animate-spin text-brand-indigo" />
             </div>
         );
     }
 
     if (plans.length === 0) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900 text-center px-4">
+            <div className="min-h-screen flex items-center justify-center text-center px-4 relative">
+                {/* Elegant backdrop watermark/photo and background color */}
+                <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
+                    <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+                </div>
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-800 dark:text-gray-200">No Plans Available</h2>
-                    <p className="text-slate-500 mt-2">Subscription plans are currently being updated. Please try again later.</p>
+                    <h2 className="text-2xl font-serif font-black text-slate-800">No Plans Available</h2>
+                    <p className="text-slate-500 mt-2 font-medium">Subscription plans are currently being updated. Please try again later.</p>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-8 px-4">
+        <div className="min-h-screen py-8 px-4 relative">
+            {/* Elegant backdrop watermark/photo and background color */}
+            <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
+                <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+            </div>
             <div className="max-w-4xl mx-auto">
                 {/* Header */}
                 <div className="mb-8 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => step === 1 ? navigate(-1) : setStep(1)}
-                            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
+                            className="p-2 rounded-full hover:bg-brand-rose/10 transition-colors"
                         >
-                            <ArrowLeft className="w-6 h-6 text-slate-600 dark:text-slate-400" />
+                            <ArrowLeft className="w-6 h-6 text-slate-600 hover:text-brand-rose transition-colors" />
                         </button>
                         <div>
-                            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+                            <h1 className="text-3xl font-serif font-black text-slate-900 tracking-tight">
                                 Unlock Profiles
                             </h1>
-                            <p className="text-slate-500">Choose a plan to view full profile details</p>
+                            <p className="text-slate-500 font-bold mt-1">Choose a plan to view full profile details</p>
                         </div>
                     </div>
                     <div>
@@ -153,7 +166,7 @@ const Payment = () => {
                 </div>
 
                 {!user?.hasProfile && (
-                    <div className="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 flex gap-3 text-red-800 dark:text-red-200">
+                    <div className="mb-6 bg-brand-rose/10 border border-brand-rose/20 rounded-2xl p-4 flex gap-3 text-brand-rose">
                         <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                         <div>
                             <h3 className="font-bold">Profile Required</h3>
@@ -161,7 +174,7 @@ const Payment = () => {
                             <p className="text-sm mt-1 font-semibold">Note: Until a profile is created, you cannot proceed to buy or renew a subscription.</p>
                             <button
                                 onClick={() => navigate('/create-profile')}
-                                className="mt-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
+                                className="mt-4 px-4 py-2 bg-brand-rose hover:bg-rose-600 text-white text-sm font-bold uppercase tracking-wider rounded-xl transition-colors shadow-sm"
                             >
                                 Create Profile Now
                             </button>
@@ -170,7 +183,7 @@ const Payment = () => {
                 )}
 
                 {hasPendingPayment && (
-                    <div className="mb-6 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 flex gap-3 text-amber-800 dark:text-amber-200">
+                    <div className="mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex gap-3 text-amber-800">
                         <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                         <div>
                             <h3 className="font-bold">Payment Under Verification</h3>
@@ -182,7 +195,7 @@ const Payment = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Left Column: Plan Selection */}
                     <div className="space-y-4">
-                        <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-200 mb-4">
+                        <h2 className="text-xl font-serif font-black text-slate-800 mb-4">
                             Select a Plan
                         </h2>
                         {plans.map((plan) => (
@@ -190,28 +203,28 @@ const Payment = () => {
                                 key={plan._id}
                                 onClick={() => setSelectedPlan(plan._id)}
                                 className={`
-                                    relative cursor-pointer rounded-xl p-6 border-2 transition-all duration-300
+                                    relative cursor-pointer rounded-2xl p-6 border-2 transition-all duration-300
                                     ${selectedPlan === plan._id
-                                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/10 shadow-md'
-                                        : 'border-slate-200 dark:border-slate-700 hover:border-primary-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800'}
+                                        ? 'border-brand-indigo bg-brand-indigo/5 shadow-md'
+                                        : 'border-slate-200 hover:border-brand-indigo/30 bg-white'}
                                 `}
                             >
                                 {plan.popular && (
-                                    <span className="absolute -top-3 right-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                                    <span className="absolute -top-3 right-4 bg-gradient-to-r from-brand-rose to-pink-500 text-white text-xs font-black uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
                                         MOST POPULAR
                                     </span>
                                 )}
 
                                 <div className="flex justify-between items-center">
                                     <div>
-                                        <h3 className="font-bold text-lg text-slate-900 dark:text-white">{plan.name}</h3>
-                                        <p className="text-slate-500 text-sm mt-1">Unlock <strong className="text-primary-600">{plan.views} Profiles</strong></p>
+                                        <h3 className="font-bold text-lg text-slate-900">{plan.name}</h3>
+                                        <p className="text-slate-500 text-sm mt-1">Unlock <strong className="text-brand-indigo">{plan.views} Profiles</strong></p>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-2xl font-bold text-slate-900 dark:text-white">₹{plan.amount}</div>
+                                        <div className="text-2xl font-bold text-slate-900">₹{plan.amount}</div>
                                         {selectedPlan === plan._id && (
                                             <div className="flex justify-end mt-2">
-                                                <div className="bg-primary-500 text-white rounded-full p-1">
+                                                <div className="bg-brand-teal text-white rounded-full p-1 shadow-md shadow-brand-teal/20">
                                                     <Check className="w-4 h-4" />
                                                 </div>
                                             </div>
@@ -221,37 +234,37 @@ const Payment = () => {
                             </div>
                         ))}
 
-                        <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl flex gap-3 mt-6">
+                        <div className="bg-blue-50 border border-blue-100 p-4 rounded-2xl flex gap-3 mt-6">
                             <Shield className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                            <p className="text-sm text-blue-800 dark:text-blue-200">
+                            <p className="text-sm text-blue-800">
                                 <strong>Secure Payment:</strong> Verification usually takes less than 30 minutes during business hours.
                             </p>
                         </div>
                     </div>
 
                     {/* Right Column: Payment & Upload */}
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 lg:p-8">
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 lg:p-8">
                         {step === 1 ? (
                             <div className="text-center py-10">
-                                <QrCode className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to Pay?</h3>
-                                <p className="text-slate-500 mb-6 max-w-xs mx-auto">
+                                <QrCode className="w-16 h-16 text-slate-200 mx-auto mb-4" />
+                                <h3 className="text-xl font-serif font-black text-slate-900 mb-2">Ready to Pay?</h3>
+                                <p className="text-slate-500 font-medium mb-6 max-w-xs mx-auto">
                                     Selected: <strong>{currentPlan.name}</strong> (₹{currentPlan.amount})
                                 </p>
 
                                 <div className="mb-6 text-left max-w-md mx-auto">
-                                    <label className="flex items-start gap-3 cursor-pointer p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary-300 transition-colors">
+                                    <label className="flex items-start gap-3 cursor-pointer p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-brand-indigo transition-colors group">
                                         <div className="flex-shrink-0 mt-0.5">
                                             <input
                                                 type="checkbox"
                                                 checked={termsAccepted}
                                                 onChange={(e) => setTermsAccepted(e.target.checked)}
                                                 disabled={!user?.hasProfile || hasPendingPayment}
-                                                className="w-5 h-5 rounded border-slate-300 text-primary-600 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800"
+                                                className="w-5 h-5 rounded border-slate-300 text-brand-indigo focus:ring-brand-indigo"
                                             />
                                         </div>
-                                        <div className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                                            "I confirm that I have read and agree to the <a href="/terms" target="_blank" className="text-primary-600 hover:underline">Terms & Conditions</a> and <a href="/privacy" target="_blank" className="text-primary-600 hover:underline">Privacy Policy</a>. I understand that the platform is a matchmaking service only and does not guarantee marriage. I agree that all payments made are non-refundable, and I am responsible for verifying the authenticity of profiles and interactions."
+                                        <div className="text-xs font-bold text-slate-600 leading-relaxed group-hover:text-slate-900 transition-colors">
+                                            "I confirm that I have read and agree to the <a href="/terms-of-service" target="_blank" className="text-brand-indigo hover:underline">Terms & Conditions</a> and <a href="/privacy-policy" target="_blank" className="text-brand-indigo hover:underline">Privacy Policy</a>. I understand that the platform is a matchmaking service only and does not guarantee marriage. I agree that all payments made are non-refundable, and I am responsible for verifying the authenticity of profiles and interactions."
                                         </div>
                                     </label>
                                 </div>
@@ -261,7 +274,7 @@ const Payment = () => {
                                     disabled={!user?.hasProfile || hasPendingPayment || !termsAccepted}
                                     className={`btn w-full py-3 text-lg ${
                                         !user?.hasProfile || hasPendingPayment || !termsAccepted
-                                            ? 'bg-slate-300 text-slate-500 cursor-not-allowed dark:bg-slate-700 dark:text-slate-400' 
+                                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed' 
                                             : 'btn-primary'
                                     }`}
                                 >
@@ -271,21 +284,21 @@ const Payment = () => {
                         ) : (
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="text-center mb-6">
-                                    <p className="text-sm text-slate-500 uppercase tracking-widest font-semibold mb-4">Scan QR & Pay</p>
+                                    <p className="text-sm text-brand-indigo uppercase tracking-widest font-black mb-4">Scan QR & Pay</p>
 
-                                    <div className="bg-white p-2 rounded-xl border-2 border-dashed border-slate-300 inline-block mb-4">
-                                        <img src={qrCodeImg} alt="UPI QR Code" className="w-56 h-auto" />
+                                    <div className="bg-white p-2 rounded-2xl border-2 border-dashed border-slate-200 inline-block mb-4 shadow-sm">
+                                        <img src={qrCodeImg} alt="UPI QR Code" className="w-56 h-auto rounded-xl" />
                                     </div>
 
-                                    <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                    <p className="text-xl font-serif font-black text-slate-900">
                                         Pay ₹{currentPlan.amount}
                                     </p>
-                                    <p className="text-xs text-slate-500 mt-1 font-mono">UPI ID: 40111000380kagb@cnrb</p>
+                                    <p className="text-xs font-bold text-slate-500 mt-1 font-mono tracking-wider">UPI ID: 40111000380kagb@cnrb</p>
                                 </div>
 
-                                <div className="space-y-4 pt-6 border-t border-slate-200 dark:border-slate-700">
+                                <div className="space-y-4 pt-6 border-t border-slate-100">
                                     <div>
-                                        <label className="label">Transaction ID / UTR</label>
+                                        <label className="label text-xs font-bold uppercase tracking-wider text-slate-700">Transaction ID / UTR</label>
                                         <input
                                             type="text"
                                             value={transactionId}
@@ -297,8 +310,8 @@ const Payment = () => {
                                     </div>
 
                                     <div>
-                                        <label className="label">Upload Screenshot</label>
-                                        <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 dark:border-slate-600 border-dashed rounded-xl hover:border-primary-500 transition-colors cursor-pointer relative overflow-hidden group">
+                                        <label className="label text-xs font-bold uppercase tracking-wider text-slate-700">Upload Screenshot</label>
+                                        <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-2xl hover:border-brand-indigo transition-colors cursor-pointer relative overflow-hidden group">
                                             {previewUrl ? (
                                                 <div className="relative w-full h-48">
                                                     <img src={previewUrl} alt="Preview" className="w-full h-full object-contain" />
@@ -316,9 +329,9 @@ const Payment = () => {
                                                 </div>
                                             ) : (
                                                 <div className="space-y-1 text-center">
-                                                    <Upload className="mx-auto h-12 w-12 text-slate-400 group-hover:text-primary-500 transition-colors" />
-                                                    <div className="flex text-sm text-slate-600 dark:text-slate-400">
-                                                        <label className="relative cursor-pointer rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none">
+                                                    <Upload className="mx-auto h-12 w-12 text-slate-400 group-hover:text-brand-indigo transition-colors" />
+                                                    <div className="flex text-sm text-slate-600 font-bold">
+                                                        <label className="relative cursor-pointer rounded-md text-brand-indigo hover:text-brand-indigo/80 focus-within:outline-none">
                                                             <span>Upload a file</span>
                                                             <input
                                                                 type="file"

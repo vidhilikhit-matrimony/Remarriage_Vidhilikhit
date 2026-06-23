@@ -102,11 +102,19 @@ const buildFilterQuery = (query, currentUserId) => {
         filter.isPublished = true;
     }
 
-    // Community (caste)
-    if (query.community) {
-        const c = query.community.toLowerCase();
-        if (c === 'brahmin') filter.caste = { $regex: 'brahmin', $options: 'i' };
-        else if (c === 'lingayat') filter.caste = { $regex: 'lingayat', $options: 'i' };
+    // Religion
+    if (query.religion) {
+        filter.religion = { $regex: `^${query.religion}$`, $options: 'i' };
+    }
+
+    // Caste (partial matching considered)
+    if (query.caste) {
+        filter.caste = { $regex: query.caste, $options: 'i' };
+    }
+
+    // Ready for Intercaste
+    if (query.readyForIntercaste) {
+        filter.readyForIntercaste = query.readyForIntercaste === 'true';
     }
 
     // Gender (stored in profileCode: 4th char)
@@ -144,8 +152,23 @@ const buildFilterQuery = (query, currentUserId) => {
             filter.maritalStatus = 'divorced';
         } else if (ms === 'widow') {
             filter.maritalStatus = { $in: ['widow', 'widower'] };
-        } else if (ms === 'unmarried') {
-            filter.maritalStatus = 'unmarried';
+        } else if (ms === 'separated') {
+            filter.maritalStatus = 'separated';
+        }
+    }
+
+    // Children
+    if (query.children) {
+        filter.children = { $regex: `^${query.children}$`, $options: 'i' };
+    }
+
+    // Created within X days
+    if (query.createdWithin) {
+        const days = parseInt(query.createdWithin, 10);
+        if (!isNaN(days) && days > 0) {
+            const dateLimit = new Date();
+            dateLimit.setDate(dateLimit.getDate() - days);
+            filter.createdAt = { $gte: dateLimit };
         }
     }
 
@@ -197,12 +220,10 @@ const toLimitedProfile = async (profile) => {
         age: profile.age,
         birthPlace: profile.birthPlace,
         height: profile.height,
+        religion: profile.religion,
         caste: profile.caste,
         subCaste: profile.subCaste,
-        gotra: profile.gotra,
-        rashi: profile.rashi,
-        nakshatra: profile.nakshatra,
-        nadi: profile.nadi,
+        readyForIntercaste: profile.readyForIntercaste,
         timeOfBirth: profile.timeOfBirth,
         education: profile.education,
         occupation: profile.occupation,
@@ -212,6 +233,7 @@ const toLimitedProfile = async (profile) => {
         workingPlace: profile.workingPlace,
         country: profile.country,
         maritalStatus: profile.maritalStatus,
+        children: profile.children,
         fatherName: profile.fatherName,
         fatherOccupation: profile.fatherOccupation,
         motherName: profile.motherName,
@@ -254,12 +276,10 @@ const toFullProfile = async (profile) => {
         age: profile.age,
         birthPlace: profile.birthPlace,
         height: profile.height,
+        religion: profile.religion,
         caste: profile.caste,
         subCaste: profile.subCaste,
-        gotra: profile.gotra,
-        rashi: profile.rashi,
-        nakshatra: profile.nakshatra,
-        nadi: profile.nadi,
+        readyForIntercaste: profile.readyForIntercaste,
         timeOfBirth: profile.timeOfBirth,
         education: profile.education,
         occupation: profile.occupation,
@@ -269,6 +289,7 @@ const toFullProfile = async (profile) => {
         workingPlace: profile.workingPlace,
         country: profile.country,
         maritalStatus: profile.maritalStatus,
+        children: profile.children,
         fatherName: profile.fatherName,
         fatherOccupation: profile.fatherOccupation,
         motherName: profile.motherName,
@@ -319,7 +340,7 @@ const createOrUpdateProfile = async (req, res, next) => {
         }
 
         // Validate marital status
-        const validStatuses = ['unmarried', 'divorced', 'widow', 'widower'];
+        const validStatuses = ['separated', 'divorced', 'widow', 'widower'];
         if (data.maritalStatus && !validStatuses.includes(data.maritalStatus.toLowerCase())) {
             return res.status(400).json({
                 success: false,
@@ -339,12 +360,10 @@ const createOrUpdateProfile = async (req, res, next) => {
                 age,
                 birthPlace: data.birthPlace !== undefined ? data.birthPlace : profile.birthPlace,
                 height: data.height || profile.height,
+                religion: data.religion || profile.religion,
                 caste: data.caste || profile.caste,
                 subCaste: data.subCaste || profile.subCaste,
-                gotra: data.gotra || profile.gotra,
-                rashi: data.rashi || profile.rashi,
-                nakshatra: data.nakshatra || profile.nakshatra,
-                nadi: data.nadi || profile.nadi,
+                readyForIntercaste: data.readyForIntercaste !== undefined ? data.readyForIntercaste : profile.readyForIntercaste,
                 timeOfBirth: data.timeOfBirth || profile.timeOfBirth,
                 education: data.education || profile.education,
                 occupation: data.occupation || profile.occupation,
@@ -354,6 +373,7 @@ const createOrUpdateProfile = async (req, res, next) => {
                 workingPlace: data.workingPlace || profile.workingPlace,
                 country: data.country || profile.country,
                 maritalStatus: data.maritalStatus?.toLowerCase() || profile.maritalStatus,
+                children: data.children !== undefined ? data.children : profile.children,
                 fatherName: data.fatherName !== undefined ? data.fatherName : profile.fatherName,
                 fatherOccupation: data.fatherOccupation !== undefined ? data.fatherOccupation : profile.fatherOccupation,
                 motherName: data.motherName !== undefined ? data.motherName : profile.motherName,
@@ -382,12 +402,10 @@ const createOrUpdateProfile = async (req, res, next) => {
                 age,
                 birthPlace: data.birthPlace,
                 height: data.height,
+                religion: data.religion,
                 caste: data.caste,
                 subCaste: data.subCaste,
-                gotra: data.gotra,
-                rashi: data.rashi,
-                nakshatra: data.nakshatra,
-                nadi: data.nadi,
+                readyForIntercaste: data.readyForIntercaste !== undefined ? data.readyForIntercaste : false,
                 timeOfBirth: data.timeOfBirth,
                 education: data.education,
                 occupation: data.occupation,
@@ -397,6 +415,7 @@ const createOrUpdateProfile = async (req, res, next) => {
                 workingPlace: data.workingPlace,
                 country: data.country,
                 maritalStatus: data.maritalStatus?.toLowerCase(),
+                children: data.children || 'No child',
                 fatherName: data.fatherName,
                 fatherOccupation: data.fatherOccupation,
                 motherName: data.motherName,
@@ -615,11 +634,15 @@ const getAllProfiles = async (req, res, next) => {
 
         // Format: guests always see limited profiles
         const profileList = await Promise.all(profiles.map(async (profile) => {
+            // Bypassed unlock check: all profiles are unlocked for authenticated users
+            const isUnlocked = !!currentUserId;
+            /*
             const isUnlocked = currentUserId && (
                 profile.isUnlocked ||
                 unlockedProfileIds.includes(profile._id.toString()) ||
                 profile.userId?.toString() === currentUserId.toString()
             );
+            */
 
             if (isUnlocked) {
                 const fullProfile = await toFullProfile(profile);
@@ -730,24 +753,24 @@ const getProfileById = async (req, res, next) => {
 
         // Profile marked as fully unlocked globally
         if (profile.isUnlocked) {
+            const data = await toFullProfile(profile);
+            delete data.contactNumber;
+            delete data.postalAddress;
             return res.json({
                 success: true,
-                data: await toFullProfile(profile)
+                data
             });
         }
 
-        // Authenticated user: check if they explicitly unlocked this profile
+        // Bypassed unlock check: all profiles are unlocked for authenticated users
         if (currentUserId) {
-            const subscription = await Subscription.findOne({ userId: currentUserId }).sort({ createdAt: -1 });
-            const isUnlocked = subscription?.unlockedProfileIds?.some(
-                id => id.toString() === req.params.id
-            );
-            if (isUnlocked) {
-                return res.json({
-                    success: true,
-                    data: await toFullProfile(profile)
-                });
-            }
+            const data = await toFullProfile(profile);
+            delete data.contactNumber;
+            delete data.postalAddress;
+            return res.json({
+                success: true,
+                data
+            });
         }
 
         // Guest or locked — return limited data
@@ -841,9 +864,9 @@ const deleteProfile = async (req, res, next) => {
         }
 
         const isAdmin = req.user.role === 'admin';
-        const isOwner = profile.userId.toString() === req.user._id.toString();
+        const isOwner = profile.userId && profile.userId.toString() === req.user._id.toString();
 
-        console.log(`[DELETE PROFILE] User: ${req.user.username}, Role: ${req.user.role}, IsAdmin: ${isAdmin}, IsOwner: ${isOwner}`);
+        console.log(`[DELETE PROFILE & ACCOUNT] Requester ID: ${req.user._id}, Role: ${req.user.role}, IsAdmin: ${isAdmin}, IsOwner: ${isOwner}`);
 
         if (!isOwner && !isAdmin) {
             return res.status(403).json({
@@ -854,43 +877,34 @@ const deleteProfile = async (req, res, next) => {
 
         const { deleteFromS3 } = require('../services/uploadService');
 
-        if (isAdmin) {
-            console.log('[DELETE PROFILE] Performing hard delete (Admin)');
-            // Hard Delete
-            // 1. Delete photos from S3
-            if (profile.photos && profile.photos.length > 0) {
-                for (const photo of profile.photos) {
-                    try {
-                        await deleteFromS3(photo.url);
-                    } catch (err) {
-                        console.error(`[DELETE PROFILE] Failed to delete photo ${photo.url}:`, err.message);
-                    }
+        // 1. Delete photos from S3
+        if (profile.photos && profile.photos.length > 0) {
+            for (const photo of profile.photos) {
+                try {
+                    await deleteFromS3(photo.url);
+                } catch (err) {
+                    console.error(`[DELETE PROFILE] Failed to delete photo ${photo.url}:`, err.message);
                 }
             }
-
-            // 2. Delete from DB
-            await Profile.findByIdAndDelete(req.params.id);
-
-            // 3. Clean up related data (optional: remove views, etc. if needed)
-
-            return res.json({
-                success: true,
-                message: 'Profile permanently deleted'
-            });
-
-        } else {
-            // Soft Delete
-            profile.isDeleted = true;
-            profile.isActive = false;
-            profile.deletedAt = new Date();
-            profile.inactiveDate = new Date();
-            await profile.save();
-
-            return res.json({
-                success: true,
-                message: 'Profile deactivated successfully'
-            });
         }
+
+        // 2. Delete Profile from DB
+        await Profile.findByIdAndDelete(req.params.id);
+
+        // 3. Delete corresponding User account and related collections
+        const userId = profile.userId;
+        if (userId) {
+            const { User, Subscription, SubscriptionPayment, ProfileView } = require('../models');
+            await User.findByIdAndDelete(userId);
+            await Subscription.deleteMany({ userId });
+            await SubscriptionPayment.deleteMany({ userId });
+            await ProfileView.deleteMany({ $or: [{ userId }, { profileId: req.params.id }] });
+        }
+
+        return res.json({
+            success: true,
+            message: 'Account and profile permanently deleted'
+        });
 
     } catch (error) {
         next(error);

@@ -158,32 +158,32 @@ const UserManagement = () => {
     };
 
     return (
-        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             {/* Header / Search */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div className="flex items-center justify-between w-full sm:w-auto gap-4">
                     <div className="flex items-center gap-3">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">User Management</h2>
-                        <span className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-full border border-slate-200 dark:border-slate-700">
+                        <h2 className="text-lg font-black font-serif text-slate-900">User Management</h2>
+                        <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full border border-slate-200">
                             {totalRecords} {totalRecords === 1 ? 'Record' : 'Records'}
                         </span>
                     </div>
-                    <div className="hidden sm:flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg ml-4">
+                    <div className="hidden sm:flex bg-slate-100 p-1 rounded-lg ml-4">
                         <button
                             onClick={() => { setViewMode('all'); setPage(1); }}
-                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'all' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'all' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                         >
                             All Users
                         </button>
                         <button
                             onClick={() => { setViewMode('profile-users'); setPage(1); }}
-                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'profile-users' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'profile-users' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                         >
                             Profile Users
                         </button>
                         <button
                             onClick={() => { setViewMode('non-profile-users'); setPage(1); }}
-                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'non-profile-users' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'non-profile-users' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                         >
                             Non-Profile Users
                         </button>
@@ -192,7 +192,7 @@ const UserManagement = () => {
                 <div className="flex items-center gap-3 w-full sm:w-auto mt-4 sm:mt-0 justify-between sm:justify-end">
                     <button
                         onClick={() => setShowCreateModal(true)}
-                        className="flex items-center gap-2 px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors"
+                        className="flex items-center gap-2 px-3 py-1.5 bg-brand-indigo hover:bg-brand-indigo/90 text-white text-sm font-bold rounded-lg transition-colors shadow-sm shadow-brand-indigo/20"
                     >
                         <UserPlus className="w-4 h-4" />
                         <span className="hidden sm:inline">Create User</span>
@@ -201,48 +201,48 @@ const UserManagement = () => {
             </div>
 
             {/* Mobile View Tabs */}
-            <div className="sm:hidden p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50">
-                <div className="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg overflow-x-auto scrollbar-hide">
+            <div className="sm:hidden p-4 border-b border-slate-200 bg-slate-50/50">
+                <div className="flex bg-slate-100 p-1 rounded-lg overflow-x-auto scrollbar-hide">
                     <button
                         onClick={() => { setViewMode('all'); setPage(1); }}
-                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'all' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'all' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                     >
                         All
                     </button>
                     <button
                         onClick={() => { setViewMode('profile-users'); setPage(1); }}
-                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'profile-users' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'profile-users' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                     >
                         Profile Users
                     </button>
                     <button
                         onClick={() => { setViewMode('non-profile-users'); setPage(1); }}
-                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'non-profile-users' ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+                        className={`whitespace-nowrap flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'non-profile-users' ? 'bg-white shadow-sm text-slate-900 font-bold' : 'text-slate-500 hover:text-slate-700'}`}
                     >
                         Non-Profile
                     </button>
                 </div>
             </div>
 
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-col xl:flex-row gap-4 justify-between">
+            <div className="p-4 border-b border-slate-200 flex flex-col xl:flex-row gap-4 justify-between">
                 <div className="relative w-full xl:w-64 shrink-0">
                     <input
                         type="text"
                         placeholder="Search users..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
+                        className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none transition-all font-medium"
                     />
                     <Search className="absolute left-3 top-2.5 w-5 h-5 text-slate-400" />
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center xl:justify-end w-full">
                     <div className="flex items-center gap-2 w-full sm:w-auto">
-                        <label className="text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">Status:</label>
+                        <label className="text-sm font-bold text-slate-700 whitespace-nowrap">Status:</label>
                         <select
                             value={statusFilter}
                             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-                            className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                            className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                         >
                             <option value="">All</option>
                             <option value="active">Active</option>
@@ -251,20 +251,20 @@ const UserManagement = () => {
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 w-full sm:w-auto">
-                        <label className="text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">Joined Between:</label>
+                        <label className="text-sm font-bold text-slate-700 whitespace-nowrap">Joined Between:</label>
                         <div className="flex items-center gap-2 w-full">
                             <input
                                 type="date"
                                 value={startDate}
                                 onChange={(e) => { setStartDate(e.target.value); setPage(1); }}
-                                className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                             />
-                            <span className="text-slate-500 dark:text-slate-400">to</span>
+                            <span className="text-slate-500 font-bold">to</span>
                             <input
                                 type="date"
                                 value={endDate}
                                 onChange={(e) => { setEndDate(e.target.value); setPage(1); }}
-                                className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                className="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                             />
                         </div>
                     </div>
@@ -274,10 +274,10 @@ const UserManagement = () => {
             {/* Table */}
             <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">
+                    <thead className="bg-slate-50 text-slate-500 font-bold text-xs uppercase tracking-wider">
                         <tr>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('name')}
                             >
                                 <div className="flex items-center">
@@ -286,7 +286,7 @@ const UserManagement = () => {
                             </th>
                             <th className="px-6 py-3 font-semibold">Role</th>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('status')}
                             >
                                 <div className="flex items-center">
@@ -294,7 +294,7 @@ const UserManagement = () => {
                                 </div>
                             </th>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('joined')}
                             >
                                 <div className="flex items-center">
@@ -304,45 +304,45 @@ const UserManagement = () => {
                             <th className="px-6 py-3 font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                    <tbody className="divide-y divide-slate-200">
                         {loading ? (
                             <tr>
                                 <td colSpan="5" className="px-6 py-8 text-center">
-                                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-primary-500" />
+                                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-brand-indigo" />
                                 </td>
                             </tr>
                         ) : users.length === 0 ? (
                             <tr>
-                                <td colSpan="5" className="px-6 py-8 text-center text-slate-500">
+                                <td colSpan="5" className="px-6 py-8 text-center text-slate-500 font-medium">
                                     No users found matching your criteria.
                                 </td>
                             </tr>
                         ) : (
                             users.map((user) => (
-                                <tr key={user._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                <tr key={user._id} className="hover:bg-slate-50 transition-colors">
                                     <td className="px-6 py-4">
                                         <div>
-                                            <p className="font-medium text-slate-900 dark:text-white">{user.firstName} {user.lastName}</p>
-                                            <p className="text-sm text-slate-500">{user.email}</p>
+                                            <p className="font-bold text-slate-900">{user.firstName} {user.lastName}</p>
+                                            <p className="text-sm text-slate-500 font-medium">{user.email}</p>
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${user.role === 'admin'
-                                            ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300'
-                                            : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
+                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${user.role === 'admin'
+                                            ? 'bg-violet-100 text-violet-800'
+                                            : 'bg-brand-indigo/10 text-brand-indigo'
                                             }`}>
                                             {user.role}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${user.isActive
-                                            ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                                            : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
+                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${user.isActive
+                                            ? 'bg-emerald-100 text-emerald-800'
+                                            : 'bg-rose-100 text-rose-800'
                                             }`}>
                                             {user.isActive ? 'Active' : 'Inactive'}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-slate-500">
+                                    <td className="px-6 py-4 text-sm text-slate-500 font-medium">
                                         {new Date(user.createdAt).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4 text-right">
@@ -351,8 +351,8 @@ const UserManagement = () => {
                                                 onClick={() => handleToggleStatus(user._id, user.isActive)}
                                                 disabled={actionLoading === user._id || user.role === 'admin'}
                                                 className={`p-2 rounded-lg transition-colors ${user.isActive
-                                                    ? 'text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20'
-                                                    : 'text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20'
+                                                    ? 'text-rose-600 hover:bg-rose-50'
+                                                    : 'text-emerald-600 hover:bg-emerald-50'
                                                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                                                 title={user.isActive ? "Deactivate User" : "Activate User"}
                                             >
@@ -367,7 +367,7 @@ const UserManagement = () => {
                                             <button
                                                 onClick={() => handleDeleteUser(user)}
                                                 disabled={actionLoading === user._id || user.role === 'admin'}
-                                                className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                                 title="Delete User"
                                             >
                                                 {actionLoading === user._id ? (
@@ -388,21 +388,21 @@ const UserManagement = () => {
             {/* Pagination */}
             {
                 totalPages > 1 && (
-                    <div className="p-4 border-t border-slate-200 dark:border-slate-700 flex justify-center items-center gap-2">
+                    <div className="p-4 border-t border-slate-200 flex justify-center items-center gap-2">
                         <button
                             onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                             disabled={page === 1}
-                            className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-2 rounded-lg hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <ChevronLeft className="w-5 h-5 text-slate-500" />
                         </button>
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <span className="text-sm font-bold text-slate-700">
                             Page {page} of {totalPages}
                         </span>
                         <button
                             onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                             disabled={page === totalPages}
-                            className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-2 rounded-lg hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <ChevronRight className="w-5 h-5 text-slate-500" />
                         </button>
@@ -414,12 +414,12 @@ const UserManagement = () => {
             {
                 showCreateModal && (
                     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-fade-in">
-                            <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Create New User</h3>
+                        <div className="bg-white rounded-[2rem] shadow-xl w-full max-w-md overflow-hidden animate-fade-in border border-slate-200">
+                            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+                                <h3 className="text-lg font-black font-serif text-slate-900">Create New User</h3>
                                 <button
                                     onClick={() => setShowCreateModal(false)}
-                                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                    className="text-slate-400 hover:text-brand-indigo transition-colors"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
@@ -427,49 +427,49 @@ const UserManagement = () => {
                             <form onSubmit={handleCreateUser} className="p-4 space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">First Name</label>
+                                        <label className="block text-sm font-bold text-slate-700 mb-1">First Name</label>
                                         <input
                                             type="text"
                                             required
                                             value={createForm.firstName}
                                             onChange={(e) => setCreateForm({ ...createForm, firstName: e.target.value })}
-                                            className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Last Name</label>
+                                        <label className="block text-sm font-bold text-slate-700 mb-1">Last Name</label>
                                         <input
                                             type="text"
                                             required
                                             value={createForm.lastName}
                                             onChange={(e) => setCreateForm({ ...createForm, lastName: e.target.value })}
-                                            className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-1">Email</label>
                                     <input
                                         type="email"
                                         required
                                         value={createForm.email}
                                         onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
-                                        className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-1">Password</label>
                                     <input
                                         type="password"
                                         required
                                         minLength={8}
                                         value={createForm.password}
                                         onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
-                                        className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none font-medium"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Role</label>
+                                    <label className="block text-sm font-bold text-slate-700 mb-1">Role</label>
                                     <CustomSelect
                                         name="role"
                                         value={createForm.role}
@@ -485,14 +485,14 @@ const UserManagement = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowCreateModal(false)}
-                                        className="flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700"
+                                        className="flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-bold transition-colors"
                                     >
                                         Cancel
                                     </button>
                                     <button
                                         type="submit"
                                         disabled={createLoading}
-                                        className="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg flex justify-center items-center"
+                                        className="flex-1 px-4 py-2 bg-brand-indigo hover:bg-brand-indigo/90 text-white font-bold rounded-lg flex justify-center items-center shadow-sm shadow-brand-indigo/20 transition-colors"
                                     >
                                         {createLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Create User'}
                                     </button>

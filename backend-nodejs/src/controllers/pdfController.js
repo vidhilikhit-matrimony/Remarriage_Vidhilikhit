@@ -55,7 +55,9 @@ const downloadProfilePdf = async (req, res, next) => {
         const isOwner = profile.userId.toString() === requestingUserId.toString();
         const isAdmin = req.user.role === 'admin';
 
-        let isUnlocked = false;
+        // Bypassed unlock check: all profiles are unlocked for authenticated users
+        let isUnlocked = true;
+        /*
         if (!isOwner && !isAdmin) {
             const subscription = await Subscription.findOne({ userId: requestingUserId }).sort({ createdAt: -1 });
             isUnlocked = subscription &&
@@ -69,6 +71,7 @@ const downloadProfilePdf = async (req, res, next) => {
                 });
             }
         }
+        */
 
         // 3. Prepare Data
         let photoUrl = null;
@@ -92,6 +95,11 @@ const downloadProfilePdf = async (req, res, next) => {
             age: profile.age
         };
 
+        if (!isOwner && !isAdmin) {
+            delete profileData.contactNumber;
+            delete profileData.postalAddress;
+        }
+
         // 4. Generate PDF
         const pdfBuffer = await generateProfilePdf(profileData);
 
@@ -114,7 +122,7 @@ const downloadProfilePdf = async (req, res, next) => {
  */
 const downloadPublicProfilesPdf = async (req, res, next) => {
     try {
-        const { community, gender } = req.query;
+        const { community, gender, religion, caste } = req.query;
 
         // Build MongoDB query — only published & active profiles
         const query = { isPublished: true, isActive: true, isDeleted: { $ne: true } };
@@ -126,6 +134,14 @@ const downloadPublicProfilesPdf = async (req, res, next) => {
             } else if (communityLower === 'lingayat') {
                 query.caste = { $regex: /lingayat/i };
             }
+        }
+
+        if (religion && religion.toLowerCase() !== 'all') {
+            query.religion = { $regex: new RegExp(`^${religion.trim()}$`, 'i') };
+        }
+
+        if (caste && caste.toLowerCase() !== 'all') {
+            query.caste = { $regex: new RegExp(`^${caste.trim()}$`, 'i') };
         }
 
         if (gender && gender.toLowerCase() !== 'all') {
@@ -146,11 +162,14 @@ const downloadPublicProfilesPdf = async (req, res, next) => {
             });
         }
 
-        const pdfBuffer = await generatePublicProfilesPdf(profiles, community, gender);
+        const displayLabel = [
+            religion && religion.toLowerCase() !== 'all' ? religion : '',
+            caste && caste.toLowerCase() !== 'all' ? caste : (community && community.toLowerCase() !== 'all' ? community : '')
+        ].filter(Boolean).join(' / ') || 'All';
 
-        const communityLabel = community
-            ? community.charAt(0).toUpperCase() + community.slice(1)
-            : 'All';
+        const pdfBuffer = await generatePublicProfilesPdf(profiles, displayLabel, gender);
+
+        const communityLabel = displayLabel.replace(/\s*\/\s*/g, '_');
         const genderLabel = gender
             ? gender.charAt(0).toUpperCase() + gender.slice(1)
             : 'All';
@@ -173,7 +192,7 @@ const downloadPublicProfilesPdf = async (req, res, next) => {
  */
 const downloadAdminProfilesPdf = async (req, res, next) => {
     try {
-        const { community, gender } = req.query;
+        const { community, gender, religion, caste } = req.query;
 
         // Admin sees all profiles (published + unpublished)
         const query = { isActive: true, isDeleted: { $ne: true } };
@@ -185,6 +204,14 @@ const downloadAdminProfilesPdf = async (req, res, next) => {
             } else if (communityLower === 'lingayat') {
                 query.caste = { $regex: /lingayat/i };
             }
+        }
+
+        if (religion && religion.toLowerCase() !== 'all') {
+            query.religion = { $regex: new RegExp(`^${religion.trim()}$`, 'i') };
+        }
+
+        if (caste && caste.toLowerCase() !== 'all') {
+            query.caste = { $regex: new RegExp(`^${caste.trim()}$`, 'i') };
         }
 
         if (gender && gender.toLowerCase() !== 'all') {
@@ -205,10 +232,14 @@ const downloadAdminProfilesPdf = async (req, res, next) => {
             });
         }
 
-        const pdfBuffer = await generateAdminProfilesPdf(profiles, community, gender);
+        const displayLabel = [
+            religion && religion.toLowerCase() !== 'all' ? religion : '',
+            caste && caste.toLowerCase() !== 'all' ? caste : (community && community.toLowerCase() !== 'all' ? community : '')
+        ].filter(Boolean).join(' / ') || 'All';
 
-        const communityLabel = (community && community.toLowerCase() !== 'all')
-            ? community.charAt(0).toUpperCase() + community.slice(1) : 'All';
+        const pdfBuffer = await generateAdminProfilesPdf(profiles, displayLabel, gender);
+
+        const communityLabel = displayLabel.replace(/\s*\/\s*/g, '_');
         const genderLabel = (gender && gender.toLowerCase() !== 'all')
             ? gender.charAt(0).toUpperCase() + gender.slice(1) : 'All';
         const filename = `VidhiLikhit_Admin_${communityLabel}_${genderLabel}_Profiles.pdf`;

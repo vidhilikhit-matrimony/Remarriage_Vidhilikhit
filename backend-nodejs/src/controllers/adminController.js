@@ -370,11 +370,27 @@ const deleteUser = async (req, res, next) => {
             });
         }
 
-        // 1. Delete all profiles associated with this user
+        // 1. Delete all profiles associated with this user and their S3 photos
+        const profiles = await Profile.find({ userId: id });
+        const { deleteFromS3 } = require('../services/uploadService');
+        for (const profile of profiles) {
+            if (profile.photos && profile.photos.length > 0) {
+                for (const photo of profile.photos) {
+                    try {
+                        await deleteFromS3(photo.url);
+                    } catch (err) {
+                        console.error(`[DELETE USER] Failed to delete photo ${photo.url}:`, err.message);
+                    }
+                }
+            }
+        }
         await Profile.deleteMany({ userId: id });
 
-        // 2. Delete the subscription associated with this user (if any)
+        // 2. Delete the subscription, payments, and views associated with this user
+        const { ProfileView } = require('../models');
         await Subscription.deleteMany({ userId: id });
+        await SubscriptionPayment.deleteMany({ userId: id });
+        await ProfileView.deleteMany({ $or: [{ userId: id }, { profileId: { $in: profiles.map(p => p._id) } }] });
 
         // 3. Delete the user document
         await User.findByIdAndDelete(id);

@@ -21,7 +21,7 @@ const CustomSelect = ({ name, value, onChange, options, placeholder, required, c
     return (
         <div ref={wrapperRef} className={`relative ${className || ''}`}>
             <div
-                className={`input flex justify-between items-center cursor-pointer ${!value ? 'text-slate-500' : 'text-slate-900 dark:text-white'}`}
+                className={`input flex justify-between items-center cursor-pointer ${!value ? 'text-slate-500' : 'text-slate-900'}`}
                 onClick={() => setIsOpen(!isOpen)}
             >
                 <span className="truncate">{displayValue}</span>
@@ -29,11 +29,11 @@ const CustomSelect = ({ name, value, onChange, options, placeholder, required, c
             </div>
 
             {isOpen && (
-                <div className="absolute z-50 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden">
+                <div className="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden">
                     {/* The max height is roughly 5 items (5 * 40px = 200px) */}
                     <ul className="max-h-[220px] overflow-y-auto py-1 custom-scrollbar">
                         <li
-                            className={`px-4 py-2 md:py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer text-sm text-slate-500 ${!value ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600' : ''}`}
+                            className={`px-4 py-2 md:py-2.5 hover:bg-slate-50 cursor-pointer text-sm text-slate-500 ${!value ? 'bg-brand-indigo/10 text-brand-indigo' : ''}`}
                             onClick={() => {
                                 onChange({ target: { name, value: '' } });
                                 setIsOpen(false);
@@ -48,7 +48,7 @@ const CustomSelect = ({ name, value, onChange, options, placeholder, required, c
                             return (
                                 <li
                                     key={i}
-                                    className={`px-4 py-2 md:py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer text-sm truncate ${isSelected ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 font-medium' : 'text-slate-700 dark:text-slate-200'}`}
+                                    className={`px-4 py-2 md:py-2.5 hover:bg-slate-50 cursor-pointer text-sm truncate ${isSelected ? 'bg-brand-indigo/10 text-brand-indigo font-bold' : 'text-slate-700 font-medium'}`}
                                     onClick={() => {
                                         onChange({ target: { name, value: optValue } });
                                         setIsOpen(false);

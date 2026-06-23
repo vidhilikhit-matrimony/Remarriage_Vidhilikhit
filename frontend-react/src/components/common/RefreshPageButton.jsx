@@ -9,7 +9,7 @@ const RefreshPageButton = () => {
     return (
         <button
             onClick={handleRefresh}
-            className="p-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all hover:scale-105 active:scale-95 flex items-center justify-center group shadow-sm"
+            className="p-2 bg-white text-slate-700 rounded-full border border-slate-200 hover:bg-slate-50 transition-all hover:scale-105 active:scale-95 flex items-center justify-center group shadow-sm"
             aria-label="Refresh Page"
             title="Refresh Page"
         >

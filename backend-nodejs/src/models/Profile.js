@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const maritalStatusEnum = ['unmarried', 'divorced', 'widow', 'widower'];
+const maritalStatusEnum = ['separated', 'divorced', 'widow', 'widower'];
 
 const profilePhotoSchema = new mongoose.Schema({
     url: {
@@ -60,6 +60,10 @@ const profileSchema = new mongoose.Schema({
         trim: true,
         required: [true, 'Birthplace is required']
     },
+    religion: {
+        type: String,
+        trim: true
+    },
     caste: {
         type: String,
         trim: true
@@ -68,21 +72,9 @@ const profileSchema = new mongoose.Schema({
         type: String,
         trim: true
     },
-    gotra: {
-        type: String,
-        trim: true
-    },
-    rashi: {
-        type: String,
-        trim: true
-    },
-    nakshatra: {
-        type: String,
-        trim: true
-    },
-    nadi: {
-        type: String,
-        trim: true
+    readyForIntercaste: {
+        type: Boolean,
+        default: false
     },
     gana: {
         type: String,
@@ -128,6 +120,11 @@ const profileSchema = new mongoose.Schema({
         type: String,
         enum: maritalStatusEnum,
         lowercase: true
+    },
+    children: {
+        type: String,
+        trim: true,
+        default: 'No child'
     },
     fatherName: {
         type: String,

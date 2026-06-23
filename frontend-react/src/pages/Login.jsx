@@ -62,35 +62,34 @@ const Login = () => {
         }
     };
     return (
-        <div className="min-h-screen flex flex-col lg:flex-row items-center justify-center bg-slate-900 p-6 lg:p-12 lg:gap-24 relative overflow-hidden">
+        <div className="min-h-screen flex flex-col lg:flex-row items-center justify-center p-6 lg:p-12 lg:gap-24 relative overflow-hidden">
 
-            {/* Background Image with Overlay */}
-            <div className="absolute inset-0 z-0">
-                <img src={BgImg} alt="Marriage Background" className="w-full h-full object-cover opacity-30" />
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-900/60 to-primary-900/40"></div>
+            {/* Elegant Black/Dark Background */}
+            <div className="absolute inset-0 z-0 bg-slate-950">
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 opacity-95"></div>
             </div>
 
             {/* Left Branding / Logo Outside the Box */}
-            <div className="mb-8 lg:mb-0 text-center lg:text-left animate-fade-in flex flex-col items-center justify-center max-w-sm z-10">
-                <div className="bg-white/10 p-3 rounded-2xl backdrop-blur-sm shadow-xl border border-white/20 mb-4">
-                    <img src={LogoImg} alt="VidhiLikhit Logo" className="w-24 lg:w-32 h-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1.5" />
+            <div className="mb-8 lg:mb-0 text-center animate-fade-in flex flex-col items-center justify-center z-10">
+                <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-brand-rose/20 mb-4">
+                    <img src={LogoImg} alt="Remarriage Vidhilikhit Logo" className="w-20 sm:w-24 h-auto object-contain hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1" />
                 </div>
-                <h2 className="text-3xl lg:text-5xl font-serif font-bold text-white mt-2 drop-shadow-lg">VidhiLikhit</h2>
-                <p className="text-slate-200 font-medium text-base lg:text-lg mt-3 drop-shadow-md text-center">Find your perfect match.</p>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white mt-2 tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">Remarriage Vidhilikhit</h2>
+                <p className="text-slate-200 font-semibold text-sm sm:text-base mt-2.5 text-center drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">Find your perfect match.</p>
             </div>
 
-            <div className="card w-full max-w-md animate-fade-in shadow-2xl p-8 border border-white/20 rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-md z-10 hover:shadow-primary-500/20 transition-all duration-300">
+            <div className="w-full max-w-md animate-fade-in shadow-2xl p-8 border border-white/10 rounded-3xl bg-white/95 backdrop-blur-md z-10 transition-all duration-300">
                 {/* Back Link */}
-                <Link to="/" className="inline-flex items-center text-sm text-slate-500 hover:text-primary-600 mb-6 transition-colors font-medium">
+                <Link to="/" className="inline-flex items-center text-sm text-slate-500 hover:text-brand-rose mb-6 transition-colors font-bold">
                     <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
                 </Link>
 
                 {/* Header */}
                 <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                    <h1 className="text-2xl font-serif font-bold text-slate-900 mb-2">
                         Welcome Back
                     </h1>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                    <p className="text-sm font-medium text-slate-500">
                         Sign in to your account
                     </p>
                 </div>
@@ -98,8 +97,8 @@ const Login = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                     {/* Email */}
                     <div>
-                        <label className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5 block">
-                            <Mail className="w-4 h-4 inline mr-2 text-slate-500" />
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+                            <Mail className="w-4 h-4 inline mr-2 text-slate-400" />
                             Email
                         </label>
                         <input
@@ -107,7 +106,7 @@ const Login = () => {
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
-                            className="w-full px-4 py-2.5 text-base border border-slate-300 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all dark:bg-slate-900 dark:border-slate-600 dark:text-white"
+                            className="w-full px-4 py-3 text-sm font-semibold border border-slate-200 bg-slate-50 rounded-xl focus:border-brand-rose focus:bg-white focus:ring-2 focus:ring-brand-rose/20 outline-none transition-all text-slate-800"
                             placeholder="Enter your email"
                             required
                         />
@@ -115,8 +114,8 @@ const Login = () => {
 
                     {/* Password */}
                     <div>
-                        <label className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5 block">
-                            <Lock className="w-4 h-4 inline mr-2 text-slate-500" />
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block mt-2">
+                            <Lock className="w-4 h-4 inline mr-2 text-slate-400" />
                             Password
                         </label>
                         <div className="relative">
@@ -125,14 +124,14 @@ const Login = () => {
                                 name="password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                className="w-full px-4 py-2.5 text-base border border-slate-300 rounded-lg focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all pr-12 dark:bg-slate-900 dark:border-slate-600 dark:text-white"
+                                className="w-full px-4 py-3 text-sm font-semibold border border-slate-200 bg-slate-50 rounded-xl focus:border-brand-rose focus:bg-white focus:ring-2 focus:ring-brand-rose/20 outline-none transition-all pr-12 text-slate-800"
                                 placeholder="Enter your password"
                                 required
                             />
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-brand-rose"
                             >
                                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                             </button>
@@ -140,10 +139,10 @@ const Login = () => {
                     </div>
 
                     {/* Forgot Password */}
-                    <div className="text-right">
+                    <div className="text-right mt-1">
                         <Link
                             to="/forgot-password"
-                            className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium"
+                            className="text-xs font-bold text-slate-500 hover:text-brand-rose transition-colors"
                         >
                             Forgot password?
                         </Link>
@@ -153,19 +152,19 @@ const Login = () => {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-4 rounded-xl text-base transition-colors shadow-lg shadow-primary-500/30 mt-2"
+                        className="w-full bg-brand-indigo hover:bg-brand-rose text-white font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all shadow-md mt-4"
                     >
                         {isLoading ? 'Signing in...' : 'Sign In'}
                     </button>
                 </form>
 
                 {/* Register Link */}
-                <div className="mt-8 text-center pt-6 border-t border-slate-200 dark:border-slate-700">
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                <div className="mt-8 text-center pt-6 border-t border-slate-100">
+                    <p className="text-sm font-semibold text-slate-600">
                         Don't have an account?{' '}
                         <Link
                             to="/register"
-                            className="text-primary-600 hover:text-primary-700 dark:text-primary-400 font-bold ml-1"
+                            className="text-brand-indigo hover:text-brand-rose font-bold ml-1 transition-colors"
                         >
                             Register here
                         </Link>

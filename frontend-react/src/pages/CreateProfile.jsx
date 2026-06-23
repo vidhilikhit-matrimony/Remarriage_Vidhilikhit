@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'sonner';
+import BgImg from '../assets/hero_wedding.png';
 import {
     User, Calendar, Ruler, Heart, BookOpen, Briefcase, MapPin,
     Users, Phone, FileText, Camera, ChevronRight, ChevronLeft, Check, Loader2, X
@@ -28,7 +29,10 @@ const INITIAL_FORM = {
     firstName: '', lastName: '', dateOfBirth: '', gender: '', height: '',
     birthPlace: '',
     maritalStatus: '',
-    caste: '', subCaste: '', gotra: '', rashi: '', nakshatra: '', nadi: '', gana: '', charana: '', timeOfBirth: '',
+    children: 'No child',
+    religion: '',
+    readyForIntercaste: false,
+    caste: '', subCaste: '', gana: '', charana: '', timeOfBirth: '',
     education: '', occupation: '', annualIncome: '', assets: '',
     fatherName: '', fatherOccupation: '', motherName: '', motherOccupation: '', brother: '', sister: '', profileFor: '',
     currentLocation: '', workingPlace: '', country: '', postalAddress: '', contactNumber: '',
@@ -61,41 +65,20 @@ const SUB_CASTES = {
     ]
 };
 
-const GOTRAS = [
-    'Kashyapa', 'Vashistha', 'Agastya', 'Bharadwaja', 'Gautama',
-    'Atri', 'Vishvamitra', 'Jamadagni', 'Angirasa', 'Bhrigu',
-    'Shandilya', 'Kaundinya', 'Kaushika', 'Parashara', 'Srivatsa',
-    'Vatsa', 'Harita', 'Upamanyu', 'Garga', 'Mudgala',
-    'Katyayana', 'Sankriti', 'Lohita', 'Kutsa', 'Maitreya',
-    'Kanva', 'Jatukarna', 'Kapil', 'Mandavya', 'Dhananjaya', 'Other'
+const RELIGIONS = [
+    'Hindu', 'Buddh', 'Jain', 'Sikh', 'Islam', 'Christianity', 'Zoroastrianism',
+    'Judaism', 'Baháʼí Faith', 'Sarna', 'Donyi-Polo', 'Ayyavazhi', 'Sanamah', 'Anim',
+    'Other'
 ];
-
-const RASHIS = [
-    'Mesha (Aries) ♈', 'Vrishabha (Taurus) ♉', 'Mithuna (Gemini) ♊',
-    'Karka (Cancer) ♋', 'Simha (Leo) ♌', 'Kanya (Virgo) ♍',
-    'Tula (Libra) ♎', 'Vrischika (Scorpio) ♏', 'Dhanu (Sagittarius) ♐',
-    'Makara (Capricorn) ♑', 'Kumbha (Aquarius) ♒', 'Meena (Pisces) ♓', 'Other'
-];
-
-const NAKSHATRAS = [
-    'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira',
-    'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha',
-    'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati',
-    'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purva Ashadha',
-    'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha',
-    'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati', 'Other'
-];
-
-const NADIS = ['Adi', 'Madhya', 'Antya', 'Other'];
 
 const GANA_OPTIONS = ['Deva Gana', 'Manushya Gana', 'Rakshasa Gana'];
 
 // ─── Form Field Component ───────────────────────────────────────
 const FormField = ({ label, name, type = 'text', value, onChange, required, options, placeholder, icon: Icon, note, readOnly, rows }) => (
     <div className="space-y-1.5 group relative">
-        <label htmlFor={name} className="label flex items-center gap-1.5">
-            {Icon && <Icon className="w-3.5 h-3.5 text-primary-500" />}
-            {label} {required && <span className="text-red-500">*</span>}
+        <label htmlFor={name} className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+            {Icon && <Icon className="w-4 h-4 text-brand-indigo" />}
+            {label} {required && <span className="text-brand-rose">*</span>}
         </label>
         {type === 'select' ? (
             <CustomSelect
@@ -141,7 +124,7 @@ const FormField = ({ label, name, type = 'text', value, onChange, required, opti
                 dropdownMode="select"
                 maxDate={new Date()}
                 placeholderText={placeholder || "DD/MM/YYYY"}
-                className={`input w-full ${readOnly ? 'bg-slate-100 dark:bg-slate-800 cursor-not-allowed text-slate-500' : ''}`}
+                className={`input w-full ${readOnly ? 'bg-slate-100 cursor-not-allowed text-slate-500' : ''}`}
                 required={required}
                 disabled={readOnly}
             />
@@ -156,7 +139,7 @@ const FormField = ({ label, name, type = 'text', value, onChange, required, opti
                 {...(options?.minLength ? { minLength: options.minLength } : {})}
                 {...(options?.title ? { title: options.title } : {})}
                 readOnly={readOnly}
-                className={`input ${readOnly ? 'bg-slate-100 dark:bg-slate-800 cursor-not-allowed text-slate-500' : ''}`}
+                className={`input ${readOnly ? 'bg-slate-100 cursor-not-allowed text-slate-500' : ''}`}
             />
         )}
         {note && !readOnly && <p className="text-[11px] text-slate-500">{note}</p>}
@@ -204,19 +187,19 @@ const StepProgress = ({ currentStep }) => (
             const isCompleted = currentStep > step.id;
             return (
                 <React.Fragment key={step.id}>
-                    <div className={`
-                            w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300
-                            ${isCompleted ? 'bg-green-500 text-white' :
-                            isActive ? 'bg-primary-600 text-white shadow-lg shadow-primary-500/30' :
-                                'bg-slate-200 dark:bg-slate-700 text-slate-400'}
+                        <div className={`
+                            w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300
+                            ${isCompleted ? 'bg-brand-teal text-white shadow-md shadow-brand-teal/20' :
+                            isActive ? 'bg-brand-indigo text-white shadow-lg shadow-brand-indigo/30' :
+                                'bg-slate-100 border border-slate-200 text-slate-400'}
                         `}>
                         {isCompleted ? <Check className="w-5 h-5" /> : <StepIcon className="w-5 h-5" />}
                     </div>
-                    <span className={`text-xs font-medium hidden sm:block ${isActive ? 'text-primary-600' : 'text-slate-400'}`}>
+                    <span className={`text-[10px] font-black uppercase tracking-wider hidden sm:block ${isActive ? 'text-brand-indigo' : 'text-slate-400'}`}>
                         {step.title}
                     </span>
                     {i < STEPS.length - 1 && (
-                        <div className={`flex-1 h-0.5 mx-2 rounded transition-colors ${currentStep > step.id ? 'bg-green-500' : 'bg-slate-200 dark:bg-slate-700'}`} />
+                        <div className={`flex-1 h-1 mx-2 rounded-full transition-colors ${currentStep > step.id ? 'bg-brand-teal' : 'bg-slate-100'}`} />
                     )}
                 </React.Fragment>
             );
@@ -255,7 +238,7 @@ const CreateProfile = () => {
     const [isEditMode, setIsEditMode] = useState(false);
     const [loadingProfile, setLoadingProfile] = useState(true);
     // Tracks which community fields have "Other" selected
-    const [othersMap, setOthersMap] = useState({ subCaste: false, gotra: false, rashi: false, nakshatra: false, nadi: false });
+    const [othersMap, setOthersMap] = useState({ country: false, religion: false });
     // Crop modal state: { imageSrc, fileName, type: 'primary'|'gallery', pendingQueue: File[] }
     const [cropTarget, setCropTarget] = useState(null);
 
@@ -313,13 +296,11 @@ const CreateProfile = () => {
                         birthPlace: p.birthPlace || '',
                         height: p.height || '',
                         maritalStatus: p.maritalStatus || '',
+                        children: p.children || 'No child',
+                        religion: p.religion || '',
+                        readyForIntercaste: p.readyForIntercaste !== undefined ? p.readyForIntercaste : false,
                         caste: p.caste || '',
                         subCaste: p.subCaste || '',
-
-                        gotra: p.gotra || '',
-                        rashi: p.rashi || '',
-                        nakshatra: p.nakshatra || '',
-                        nadi: p.nadi || '',
                         gana: p.gana || '',
                         charana: p.charana || '',
                         timeOfBirth: p.timeOfBirth || '',
@@ -343,17 +324,13 @@ const CreateProfile = () => {
                         expectations: p.expectations || ''
                     });
 
-                    // Detect custom "Other" values for all community dropdowns
+                    // Detect custom "Other" values for community dropdowns
                     const detectOthers = {};
                     const communityChecks = {
-                        subCaste: p.caste && p.subCaste && SUB_CASTES[p.caste] ? SUB_CASTES[p.caste] : null,
-                        gotra: p.gotra ? GOTRAS : null,
-                        rashi: p.rashi ? RASHIS : null,
-                        nakshatra: p.nakshatra ? NAKSHATRAS : null,
-                        nadi: p.nadi ? NADIS : null,
+                        religion: p.religion ? RELIGIONS : null,
                         country: p.country ? COUNTRIES : null,
                     };
-                    const communityValues = { subCaste: p.subCaste, gotra: p.gotra, rashi: p.rashi, nakshatra: p.nakshatra, nadi: p.nadi, country: p.country };
+                    const communityValues = { religion: p.religion, country: p.country };
                     for (const [field, list] of Object.entries(communityChecks)) {
                         if (list && communityValues[field] && !list.includes(communityValues[field])) {
                             detectOthers[field] = true;
@@ -398,11 +375,7 @@ const CreateProfile = () => {
         setFormData(prev => ({ ...prev, [name]: value }));
         setHasUnsavedChanges(true);
 
-        if (name === 'caste') {
-            // Reset sub-caste when caste changes
-            setFormData(prev => ({ ...prev, caste: value, subCaste: '' }));
-            setOthersMap(prev => ({ ...prev, subCaste: false }));
-        }
+        // Caste is a text box, so sub-caste does not auto-reset
     };
 
     // Generic handler factory for any DropdownWithOther select
@@ -563,10 +536,18 @@ const CreateProfile = () => {
                 }, 100);
 
             } else {
-                toast.error(response.message || 'Failed to save profile');
+                if (response.errors && Array.isArray(response.errors)) {
+                    toast.error(response.errors.join(', '));
+                } else {
+                    toast.error(response.message || 'Failed to save profile');
+                }
             }
         } catch (error) {
-            toast.error(error.message || 'An error occurred');
+            if (error.errors && Array.isArray(error.errors)) {
+                toast.error(error.errors.join(', '));
+            } else {
+                toast.error(error.message || 'An error occurred');
+            }
         } finally {
             setIsSubmitting(false);
         }
@@ -575,10 +556,14 @@ const CreateProfile = () => {
     // ── Loading State ───────────────────────────────────────────
     if (loadingProfile) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-pink-50 to-orange-50 dark:bg-slate-900 flex items-center justify-center">
+            <div className="min-h-screen flex items-center justify-center relative">
+                {/* Elegant backdrop watermark/photo and background color */}
+                <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
+                    <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+                </div>
                 <div className="text-center">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary-600 mx-auto mb-3" />
-                    <p className="text-slate-500">Loading profile...</p>
+                    <Loader2 className="w-8 h-8 animate-spin text-brand-indigo mx-auto mb-3" />
+                    <p className="text-slate-500 font-bold tracking-wide">Loading profile...</p>
                 </div>
             </div>
         );
@@ -599,10 +584,16 @@ const CreateProfile = () => {
                     <FormField label="Height (In feet)" name="height" value={formData.height} onChange={handleChange} required icon={Ruler} placeholder="e.g. 5'8&quot;" />
                     <FormField label="Marital Status" name="maritalStatus" type="select" value={formData.maritalStatus} onChange={handleChange} required icon={Heart}
                         options={[
-                            { value: 'unmarried', label: 'Unmarried' },
+                            { value: 'separated', label: 'Separated' },
                             { value: 'divorced', label: 'Divorced' },
                             { value: 'widow', label: 'Widow' },
                             { value: 'widower', label: 'Widower' }
+                        ]} />
+                    <FormField label="Children" name="children" type="select" value={formData.children} onChange={handleChange} required icon={Users}
+                        options={[
+                            { value: 'No child', label: 'No child' },
+                            { value: 'only 1', label: 'only 1' },
+                            { value: '2 or more', label: '2 or more' }
                         ]} />
                     <FormField label="Current Location" name="currentLocation" value={formData.currentLocation} onChange={handleChange} required icon={MapPin} placeholder="e.g. Bangalore, Karnataka" options={{ pattern: "^[A-Za-z\\s,]+$", title: "Only alphabets are allowed" }} />
                     <DropdownWithOther
@@ -628,38 +619,38 @@ const CreateProfile = () => {
                         ]} />
 
                     {/* Photo Upload */}
-                    <div className="space-y-2 pt-4 border-t border-slate-200 dark:border-slate-700">
-                        <label className="label flex items-center gap-1.5">
-                            <Camera className="w-3.5 h-3.5 text-primary-500" />
-                            Profile Photo <span className="text-red-500">*</span>
+                    <div className="space-y-3 pt-6 border-t border-slate-100 mt-6">
+                        <label className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <Camera className="w-4 h-4 text-brand-indigo" />
+                            Profile Photo <span className="text-brand-rose">*</span>
                         </label>
                         <div className="flex items-center gap-4">
                             {photoPreview ? (
                                 <img
                                     src={photoPreview}
                                     alt="Preview"
-                                    className="w-20 h-20 rounded-lg object-cover border-2 border-primary-200 shadow-sm"
+                                    className="w-20 h-20 rounded-xl object-cover border-2 border-brand-indigo/20 shadow-sm"
                                 />
                             ) : (
-                                <div className="w-20 h-20 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
-                                    <Camera className="w-8 h-8 text-slate-400" />
+                                <div className="w-20 h-20 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                                    <Camera className="w-8 h-8 text-slate-300" />
                                 </div>
                             )}
-                            <label className="btn btn-outline cursor-pointer text-sm">
+                            <label className="btn btn-outline cursor-pointer text-sm border-brand-indigo text-brand-indigo hover:bg-brand-indigo/5">
                                 {photoPreview ? 'Change Photo' : 'Upload Photo'}
                                 <input type="file" accept="image/jpeg,image/png,image/jpg" onChange={handlePhotoChange} className="hidden" />
                             </label>
                         </div>
-                        <p className="text-xs text-slate-500">JPG, JPEG, PNG. Max 50MB.</p>
+                        <p className="text-[11px] font-bold text-slate-400">JPG, JPEG, PNG. Max 50MB.</p>
                     </div>
 
                     {/* Gallery Upload */}
-                    <div className="space-y-2 pt-4 border-t border-slate-200 dark:border-slate-700">
-                        <label className="label flex items-center gap-1.5">
-                            <Camera className="w-3.5 h-3.5 text-primary-500" />
+                    <div className="space-y-3 pt-6 border-t border-slate-100 mt-6">
+                        <label className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <Camera className="w-4 h-4 text-brand-indigo" />
                             Additional Photos (Max 2)
                         </label>
-                        <p className="text-xs text-slate-500 mb-3">Add up to 2 extra photos for your gallery (only visible to unlocked profiles).</p>
+                        <p className="text-[11px] font-bold text-slate-400 mb-3">Add up to 2 extra photos for your gallery (only visible to unlocked profiles).</p>
 
                         <div className="flex flex-wrap gap-4">
                             {/* Existing Gallery Images */}
@@ -686,7 +677,7 @@ const CreateProfile = () => {
                                     <img
                                         src={preview}
                                         alt="New Gallery"
-                                        className="w-20 h-20 rounded-lg object-cover border border-primary-200 shadow-sm"
+                                        className="w-20 h-20 rounded-lg object-cover border border-brand-indigo/30 shadow-sm"
                                     />
                                     <button
                                         type="button"
@@ -700,9 +691,9 @@ const CreateProfile = () => {
 
                             {/* Upload Button — show when total photos < 2 */}
                             {existingGallery.length + galleryFiles.length < 2 && (
-                                <label className="w-20 h-20 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-600 flex flex-col items-center justify-center cursor-pointer hover:border-primary-500 transition-colors">
-                                    <Camera className="w-6 h-6 text-slate-400" />
-                                    <span className="text-[10px] text-slate-500 mt-1">Add</span>
+                                <label className="w-20 h-20 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 flex flex-col items-center justify-center cursor-pointer hover:border-brand-indigo hover:bg-brand-indigo/5 transition-colors">
+                                    <Camera className="w-6 h-6 text-slate-300" />
+                                    <span className="text-[10px] uppercase font-black tracking-widest text-slate-400 mt-1">Add</span>
                                     <input
                                         type="file"
                                         accept="image/jpeg,image/png,image/jpg"
@@ -717,111 +708,79 @@ const CreateProfile = () => {
             );
             case 2: return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {/* Caste Dropdown */}
-                    <div className="space-y-1.5">
-                        <label htmlFor="caste" className="label flex items-center gap-1.5">
-                            <Heart className="w-3.5 h-3.5 text-primary-500" />
-                            Caste <span className="text-red-500">*</span>
+                    <DropdownWithOther
+                        label="Religion"
+                        name="religion"
+                        options={RELIGIONS}
+                        value={formData.religion}
+                        isOther={othersMap.religion}
+                        onSelect={makeDropdownHandler('religion')}
+                        onOtherChange={makeOtherInputHandler('religion')}
+                        placeholder="Enter religion"
+                        required
+                    />
+
+                    <FormField
+                        label="Caste"
+                        name="caste"
+                        value={formData.caste}
+                        onChange={handleChange}
+                        required
+                        icon={Heart}
+                        placeholder="Enter your caste"
+                    />
+
+                    <FormField
+                        label="Sub-Caste"
+                        name="subCaste"
+                        value={formData.subCaste}
+                        onChange={handleChange}
+                        icon={Heart}
+                        placeholder="Enter your sub-caste (Optional)"
+                    />
+
+                    {/* Ready for Intercaste Marriage */}
+                    <div className="space-y-1.5 col-span-1 md:col-span-2">
+                        <label className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <Heart className="w-4 h-4 text-brand-indigo" />
+                            Ready for Intercaste Marriage?
                         </label>
-                        <CustomSelect
-                            name="caste"
-                            value={formData.caste}
-                            onChange={handleChange}
-                            options={[
-                                { value: 'Brahmin', label: 'Brahmin' },
-                                { value: 'Lingayat', label: 'Lingayat' }
-                            ]}
-                            placeholder="Select Caste"
-                            required
-                        />
-                    </div>
-
-                    {/* Sub-Caste Dropdown (depends on caste) */}
-                    <div className="space-y-1.5">
-                        <label htmlFor="subCaste" className="label">Sub-Caste <span className="text-red-500">*</span></label>
-                        {formData.caste && SUB_CASTES[formData.caste] ? (
-                            <>
-                                <CustomSelect
-                                    name="subCaste"
-                                    value={othersMap.subCaste ? 'Other' : formData.subCaste}
-                                    onChange={makeDropdownHandler('subCaste')}
-                                    options={SUB_CASTES[formData.caste]}
-                                    placeholder="Select Sub-Caste"
-                                    required
+                        <div className="flex gap-4 mt-2">
+                            <label className="flex items-center gap-2 cursor-pointer">
+                                <input
+                                    type="radio"
+                                    name="readyForIntercaste"
+                                    checked={formData.readyForIntercaste === true || formData.readyForIntercaste === 'true'}
+                                    onChange={() => {
+                                        setFormData(prev => ({ ...prev, readyForIntercaste: true }));
+                                        setHasUnsavedChanges(true);
+                                    }}
+                                    className="w-4 h-4 text-brand-indigo focus:ring-brand-indigo border-slate-300 bg-white cursor-pointer"
                                 />
-                                {othersMap.subCaste && (
-                                    <input
-                                        type="text"
-                                        placeholder="Enter your sub-caste"
-                                        value={formData.subCaste}
-                                        onChange={makeOtherInputHandler('subCaste')}
-                                        className="input mt-2"
-                                        required
-                                    />
-                                )}
-                            </>
-                        ) : (
-                            <input
-                                id="subCaste"
-                                type="text"
-                                name="subCaste"
-                                value={formData.subCaste}
-                                onChange={handleChange}
-                                placeholder={formData.caste ? 'Enter sub-caste' : 'Select a caste first'}
-                                disabled={!formData.caste}
-                                className="input disabled:opacity-50 disabled:cursor-not-allowed"
-                                required
-                            />
-                        )}
+                                <span className="text-xs font-bold text-slate-700">Yes</span>
+                            </label>
+                            <label className="flex items-center gap-2 cursor-pointer">
+                                <input
+                                    type="radio"
+                                    name="readyForIntercaste"
+                                    checked={formData.readyForIntercaste === false || formData.readyForIntercaste === 'false'}
+                                    onChange={() => {
+                                        setFormData(prev => ({ ...prev, readyForIntercaste: false }));
+                                        setHasUnsavedChanges(true);
+                                    }}
+                                    className="w-4 h-4 text-brand-indigo focus:ring-brand-indigo border-slate-300 bg-white cursor-pointer"
+                                />
+                                <span className="text-xs font-bold text-slate-700">No</span>
+                            </label>
+                        </div>
                     </div>
-
-                    <DropdownWithOther
-                        label="Gotra" name="gotra"
-                        options={GOTRAS}
-                        value={formData.gotra}
-                        isOther={othersMap.gotra}
-                        onSelect={makeDropdownHandler('gotra')}
-                        onOtherChange={makeOtherInputHandler('gotra')}
-                        placeholder="Enter your gotra"
-                        required={formData.caste !== 'Lingayat'}
-                    />
-                    <DropdownWithOther
-                        label="Rashi" name="rashi"
-                        options={RASHIS}
-                        value={formData.rashi}
-                        isOther={othersMap.rashi}
-                        onSelect={makeDropdownHandler('rashi')}
-                        onOtherChange={makeOtherInputHandler('rashi')}
-                        placeholder="Enter your rashi"
-                        required={formData.caste !== 'Lingayat'}
-                    />
-                    <DropdownWithOther
-                        label="Nakshatra" name="nakshatra"
-                        options={NAKSHATRAS}
-                        value={formData.nakshatra}
-                        isOther={othersMap.nakshatra}
-                        onSelect={makeDropdownHandler('nakshatra')}
-                        onOtherChange={makeOtherInputHandler('nakshatra')}
-                        placeholder="Enter your nakshatra"
-                        required={formData.caste !== 'Lingayat'}
-                    />
-                    <DropdownWithOther
-                        label="Nadi" name="nadi"
-                        options={NADIS}
-                        value={formData.nadi}
-                        isOther={othersMap.nadi}
-                        onSelect={makeDropdownHandler('nadi')}
-                        onOtherChange={makeOtherInputHandler('nadi')}
-                        placeholder="Enter your nadi"
-                        required={formData.caste !== 'Lingayat'}
-                    />
 
                     {/* Gana & Charana — Brahmin only (optional) */}
-                    {formData.caste === 'Brahmin' && (
+                    {formData.caste && formData.caste.toLowerCase().includes('brahmin') && (
                         <>
                             <div className="space-y-1.5">
-                                <label className="label flex items-center gap-1.5">
-                                    <Heart className="w-3.5 h-3.5 text-primary-500" />
+                                <label className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                                    <Heart className="w-4 h-4 text-brand-indigo" />
                                     Gana
                                 </label>
                                 <CustomSelect
@@ -833,8 +792,8 @@ const CreateProfile = () => {
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label htmlFor="charana" className="label flex items-center gap-1.5">
-                                    <Heart className="w-3.5 h-3.5 text-primary-500" />
+                                <label htmlFor="charana" className="label flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+                                    <Heart className="w-4 h-4 text-brand-indigo" />
                                     Charana
                                 </label>
                                 <input
@@ -883,14 +842,18 @@ const CreateProfile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-pink-50 to-orange-50 dark:bg-slate-900 py-8 px-4">
+        <div className="min-h-screen py-8 px-4 relative">
+            {/* Elegant backdrop watermark/photo and background color */}
+            <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
+                <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
+            </div>
             <div className="max-w-3xl mx-auto">
                 {/* Header */}
                 <div className="relative text-center mb-8">
-                    <h1 className="text-3xl font-bold text-gradient mb-2 pr-10">
+                    <h1 className="text-3xl font-serif font-black text-slate-900 mb-2">
                         {isEditMode ? 'Edit Your Profile' : 'Create Your Profile'}
                     </h1>
-                    <p className="text-slate-500 pr-10">
+                    <p className="text-slate-500 font-bold tracking-wide text-sm">
                         {isEditMode ? 'Update your details to keep your profile fresh' : 'Fill in your details to find your perfect match'}
                     </p>
                     <div className="absolute right-0 top-0">
@@ -902,9 +865,9 @@ const CreateProfile = () => {
                 <StepProgress currentStep={step} />
 
                 {/* Form Card */}
-                <div className="card p-6 md:p-8 animate-fade-in">
-                    <h2 className="text-xl font-bold mb-6 text-slate-900 dark:text-white flex items-center gap-2">
-                        {React.createElement(STEPS[step - 1].icon, { className: 'w-5 h-5 text-primary-600' })}
+                <div className="card p-6 md:p-8 animate-fade-in shadow-xl">
+                    <h2 className="text-xl font-serif font-black mb-6 text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-4">
+                        {React.createElement(STEPS[step - 1].icon, { className: 'w-6 h-6 text-brand-indigo' })}
                         {STEPS[step - 1].title} Details
                     </h2>
 
@@ -913,28 +876,28 @@ const CreateProfile = () => {
                     </form>
 
                     {/* Navigation Buttons */}
-                    <div className="flex justify-between mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+                    <div className="flex justify-between mt-8 pt-6 border-t border-slate-100">
                         <button
                             onClick={async () => {
-                                if (hasUnsavedChanges) {
-                                    const discard = await confirm({
-                                        message: "You have unsaved changes. Are you sure you want to discard them?",
-                                        type: "warning"
-                                    });
-                                    if (discard) {
-                                        setHasUnsavedChanges(false);
-                                        navigate('/');
-                                    }
-                                } else {
-                                    if (step === 1) {
+                                if (step === 1) {
+                                    if (hasUnsavedChanges) {
+                                        const discard = await confirm({
+                                            message: "You have unsaved changes. Are you sure you want to discard them?",
+                                            type: "warning"
+                                        });
+                                        if (discard) {
+                                            setHasUnsavedChanges(false);
+                                            navigate('/');
+                                        }
+                                    } else {
                                         const cancel = await confirm({
                                             message: "Are you sure you want to cancel the setup without saving?",
                                             type: "warning"
                                         });
                                         if (cancel) navigate('/');
-                                    } else {
-                                        prevStep();
                                     }
+                                } else {
+                                    prevStep();
                                 }
                             }}
                             className="btn btn-outline flex items-center gap-2"

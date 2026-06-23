@@ -67,7 +67,7 @@ const ProfileManagement = () => {
 
     const handleDelete = async (profileId) => {
         const confirmDelete = await confirm({
-            message: 'Are you sure you want to permanently delete this profile? This action cannot be undone.',
+            message: 'Are you sure you want to permanently delete this profile and its associated user account? This action cannot be undone.',
             type: 'danger'
         });
 
@@ -242,22 +242,22 @@ const ProfileManagement = () => {
     };
 
     return (
-        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             {/* Header / Search / Filter */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="p-4 border-b border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="flex items-center justify-between w-full md:w-auto gap-4 flex-wrap">
                     <div className="flex items-center gap-3">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Profile Management</h2>
-                        <span className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-full border border-slate-200 dark:border-slate-700">
+                        <h2 className="text-lg font-black text-slate-900">Profile Management</h2>
+                        <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full border border-slate-200">
                             {totalRecords} {totalRecords === 1 ? 'Record' : 'Records'}
                         </span>
                     </div>
-                    <div className="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg">
+                    <div className="flex bg-slate-100 p-1 rounded-lg">
                         <button
                             onClick={() => setViewMode('active')}
                             className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'active'
-                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                ? 'bg-white text-slate-900 shadow-sm'
+                                : 'text-slate-500 hover:text-slate-700'
                                 }`}
                         >
                             Active Profiles
@@ -265,8 +265,8 @@ const ProfileManagement = () => {
                         <button
                             onClick={() => setViewMode('inactive')}
                             className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'inactive'
-                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                ? 'bg-white text-slate-900 shadow-sm'
+                                : 'text-slate-500 hover:text-slate-700'
                                 }`}
                         >
                             Inactive Profiles
@@ -274,8 +274,8 @@ const ProfileManagement = () => {
                         <button
                             onClick={() => setViewMode('renew-required')}
                             className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${viewMode === 'renew-required'
-                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                ? 'bg-white text-slate-900 shadow-sm'
+                                : 'text-slate-500 hover:text-slate-700'
                                 }`}
                         >
                             Renew Required
@@ -286,7 +286,7 @@ const ProfileManagement = () => {
                 <div className="flex items-center gap-3 w-full md:w-auto mt-4 md:mt-0 justify-between md:justify-end">
                     <button
                         onClick={handleOpenCreateModal}
-                        className="flex items-center gap-2 px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors"
+                        className="flex items-center gap-2 px-3 py-1.5 bg-brand-indigo hover:bg-brand-indigo/90 text-white text-sm font-medium rounded-lg transition-colors"
                     >
                         <UserPlus className="w-4 h-4" />
                         <span className="hidden sm:inline">Create Profile</span>
@@ -295,7 +295,7 @@ const ProfileManagement = () => {
             </div>
 
             {/* Filters Area */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4 bg-slate-50/50 dark:bg-slate-800/50">
+            <div className="p-4 border-b border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 bg-brand-cream/50">
                 <div className="flex gap-3 w-full md:w-auto">
                     <CustomSelect
                         name="filterStatus"
@@ -316,7 +316,7 @@ const ProfileManagement = () => {
                             placeholder="Search name or ID..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
+                            className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-brand-indigo outline-none transition-all font-medium"
                         />
                         <Search className="w-5 h-5 text-slate-400 absolute left-3 top-2.5" />
                     </div>
@@ -326,7 +326,7 @@ const ProfileManagement = () => {
             {/* Table */}
             <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">
+                    <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
                             <th className="px-6 py-3 font-semibold">Profile</th>
                             <th className="px-6 py-3 font-semibold">Code</th>
@@ -339,11 +339,11 @@ const ProfileManagement = () => {
                             <th className="px-6 py-3 font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                    <tbody className="divide-y divide-slate-200">
                         {loading ? (
                             <tr>
                                 <td colSpan="5" className="px-6 py-8 text-center">
-                                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-primary-500" />
+                                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-brand-indigo" />
                                 </td>
                             </tr>
                         ) : profiles.length === 0 ? (
@@ -376,8 +376,8 @@ const ProfileManagement = () => {
                                             }).length;
 
                                             rows.push(
-                                                <tr key={`date-${dateStr}`} className="bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
-                                                    <td colSpan="6" className="px-6 py-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                                <tr key={`date-${dateStr}`} className="bg-slate-100 border-t border-slate-200">
+                                                    <td colSpan="6" className="px-6 py-3 text-sm font-semibold text-slate-700">
                                                         {dateStr !== 'Unknown Date'
                                                             ? `On ${dateStr}, ${countForDate} user${countForDate !== 1 ? 's' : ''} deleted their profile`
                                                             : `${countForDate} user${countForDate !== 1 ? 's' : ''} blocked/inactive with unknown date`
@@ -389,8 +389,8 @@ const ProfileManagement = () => {
                                         }
                                     }
 
-                                    rows.push(
-                                        <tr key={profile._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                     rows.push(
+                                        <tr key={profile._id} className="hover:bg-slate-50 transition-colors">
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-3">
                                                     {profile.photos?.[0]?.url ? (
@@ -400,24 +400,24 @@ const ProfileManagement = () => {
                                                             className="w-10 h-10 rounded-full object-cover border border-slate-200"
                                                         />
                                                     ) : (
-                                                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500">
+                                                        <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-500">
                                                             {profile.firstName?.[0]}
                                                         </div>
                                                     )}
                                                     <div>
-                                                        <p className="font-medium text-slate-900 dark:text-white">{profile.firstName}</p>
-                                                        <p className="text-xs text-slate-500">{new Date(profile.createdAt).toLocaleDateString()}</p>
+                                                        <p className="font-bold text-slate-900">{profile.firstName}</p>
+                                                        <p className="text-xs text-slate-500 font-medium">{new Date(profile.createdAt).toLocaleDateString()}</p>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 font-mono text-sm text-slate-600 dark:text-slate-300">
+                                            <td className="px-6 py-4 font-mono text-sm text-slate-600 font-bold">
                                                 {profile.profileCode}
                                             </td>
                                             <td className="px-6 py-4">
                                                 <div className="flex gap-2">
-                                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${profile.isPublished
-                                                        ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                                                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
+                                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${profile.isPublished
+                                                        ? 'bg-green-100 text-green-800'
+                                                        : 'bg-yellow-100 text-yellow-800'
                                                         }`}>
                                                         {profile.isPublished ? <CheckCircle className="w-3 h-3" /> : <Loader2 className="w-3 h-3" />}
                                                         {profile.isPublished ? 'Published' : 'Draft'}
@@ -454,26 +454,26 @@ const ProfileManagement = () => {
                                                                 const val = e.target.value.replace(/[^0-9]/g, '');
                                                                 setEditingUnlocks({ ...editingUnlocks, value: val });
                                                             }}
-                                                            className="w-16 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm"
+                                                            className="w-16 px-2 py-1 rounded border border-slate-300 bg-white text-sm"
                                                         />
                                                         <button
                                                             onClick={() => handleUpdateUnlocks(profile._id, profile.subscriptionId)}
                                                             disabled={updateLoading}
-                                                            className="p-1 min-w-[28px] text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 rounded flex items-center justify-center transition-colors disabled:opacity-50"
+                                                            className="p-1 min-w-[28px] text-green-600 hover:bg-green-50 rounded flex items-center justify-center transition-colors disabled:opacity-50"
                                                         >
                                                             {updateLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span className="text-xs font-bold">Save</span>}
                                                         </button>
                                                         <button
                                                             onClick={() => setEditingUnlocks(null)}
                                                             disabled={updateLoading}
-                                                            className="p-1 min-w-[28px] text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded flex items-center justify-center transition-colors disabled:opacity-50"
+                                                            className="p-1 min-w-[28px] text-slate-500 hover:bg-slate-100 rounded flex items-center justify-center transition-colors disabled:opacity-50"
                                                         >
                                                             <span className="text-xs font-bold">Cancel</span>
                                                         </button>
                                                     </div>
                                                 ) : (
                                                     <div className="flex items-center gap-2">
-                                                        <span className={`font-medium ${profile.hasSubscription ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400'}`}>
+                                                        <span className={`font-bold ${profile.hasSubscription ? 'text-brand-indigo' : 'text-slate-400'}`}>
                                                             {profile.unlocksLeft}
                                                         </span>
                                                         {profile.hasSubscription && (
@@ -502,7 +502,7 @@ const ProfileManagement = () => {
                                                             setGrantUnlocks('');
                                                             setGrantNotes('');
                                                         }}
-                                                        className="p-2 text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors"
+                                                        className="p-2 text-violet-600 hover:bg-violet-50 rounded-lg transition-colors"
                                                         title="Grant Unlocks Without Payment"
                                                     >
                                                         <Gift className="w-4 h-4" />
@@ -512,8 +512,8 @@ const ProfileManagement = () => {
                                                     onClick={() => handleToggleProfileStatus(profile)}
                                                     disabled={activatingLoading === profile._id}
                                                     className={`p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${profile.isActive
-                                                        ? 'text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20'
-                                                        : 'text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20'
+                                                        ? 'text-amber-500 hover:bg-amber-50'
+                                                        : 'text-green-600 hover:bg-green-50'
                                                         }`}
                                                     title={profile.isActive ? "Deactivate Profile" : "Activate Profile"}
                                                 >
@@ -525,7 +525,7 @@ const ProfileManagement = () => {
                                                 </button>
                                                 <Link
                                                     to={`/profile/${profile._id}`}
-                                                    className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
+                                                    className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                                                     title="View Profile"
                                                 >
                                                     <Eye className="w-4 h-4" />
@@ -533,7 +533,7 @@ const ProfileManagement = () => {
                                                 <button
                                                     onClick={() => handleDelete(profile._id)}
                                                     disabled={deleteLoading === profile._id}
-                                                    className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                                     title="Delete Profile"
                                                 >
                                                     {deleteLoading === profile._id ? (
@@ -556,21 +556,21 @@ const ProfileManagement = () => {
 
             {/* Pagination */}
             {totalPages > 1 && (
-                <div className="p-4 border-t border-slate-200 dark:border-slate-700 flex justify-center items-center gap-2">
+                <div className="p-4 border-t border-slate-200 flex justify-center items-center gap-2">
                     <button
                         onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                         disabled={page === 1}
-                        className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="p-2 rounded-lg hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <ChevronLeft className="w-5 h-5 text-slate-500" />
                     </button>
-                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-700">
                         Page {page} of {totalPages}
                     </span>
                     <button
                         onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                         disabled={page === totalPages}
-                        className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="p-2 rounded-lg hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <ChevronRight className="w-5 h-5 text-slate-500" />
                     </button>
@@ -580,12 +580,12 @@ const ProfileManagement = () => {
             {/* Select User Modal for Profile Creation */}
             {showCreateModal && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-fade-in flex flex-col max-h-[80vh]">
-                        <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Select User to Create Profile</h3>
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-fade-in flex flex-col max-h-[80vh]">
+                        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+                            <h3 className="text-lg font-black font-serif text-slate-900">Select User to Create Profile</h3>
                             <button
                                 onClick={() => setShowCreateModal(false)}
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                className="text-slate-400 hover:text-slate-600"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -593,21 +593,21 @@ const ProfileManagement = () => {
                         <div className="p-4 overflow-y-auto overflow-x-hidden flex-1">
                             {loadingUsers ? (
                                 <div className="flex justify-center py-8">
-                                    <Loader2 className="w-6 h-6 animate-spin text-primary-500" />
+                                    <Loader2 className="w-6 h-6 animate-spin text-brand-indigo" />
                                 </div>
                             ) : eligibleUsers.length === 0 ? (
-                                <p className="text-center text-slate-500 py-4">No eligible users found.</p>
+                                <p className="text-center text-slate-500 font-medium py-4">No eligible users found.</p>
                             ) : (
                                 <div className="space-y-2">
                                     {eligibleUsers.map(user => (
-                                        <div key={user._id} className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                                        <div key={user._id} className="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors">
                                             <div>
-                                                <p className="font-medium text-slate-900 dark:text-white">{user.firstName} {user.lastName}</p>
-                                                <p className="text-xs text-slate-500">{user.email}</p>
+                                                <p className="font-bold text-slate-900">{user.firstName} {user.lastName}</p>
+                                                <p className="text-xs text-slate-500 font-medium">{user.email}</p>
                                             </div>
                                             <button
                                                 onClick={() => handleSelectUserForProfile(user)}
-                                                className="px-3 py-1.5 bg-primary-50 text-primary-600 hover:bg-primary-100 rounded-lg text-sm font-medium transition-colors"
+                                                className="px-3 py-1.5 bg-brand-indigo/10 text-brand-indigo hover:bg-brand-indigo/20 rounded-lg text-sm font-bold transition-colors"
                                             >
                                                 Select
                                             </button>
@@ -624,24 +624,24 @@ const ProfileManagement = () => {
             {grantModal && (
 
                 <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl w-full max-w-sm p-6 animate-in fade-in zoom-in duration-200">
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 animate-in fade-in zoom-in duration-200">
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h3 className="text-lg font-black font-serif text-slate-900 flex items-center gap-2">
                                 <Gift className="w-5 h-5 text-violet-500" />
                                 Grant Unlocks
                             </h3>
-                            <button onClick={() => setGrantModal(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <button onClick={() => setGrantModal(null)} className="text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
 
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
-                            Granting unlocks to <span className="font-bold text-slate-900 dark:text-white">{grantModal.profileName}</span> without requiring payment.
+                        <p className="text-sm text-slate-600 font-medium mb-5">
+                            Granting unlocks to <span className="font-bold text-slate-900">{grantModal.profileName}</span> without requiring payment.
                         </p>
 
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-sm font-bold text-slate-700 mb-1.5">
                                     Unlocks to Add <span className="text-rose-500">*</span>
                                 </label>
                                 <div className="relative">
@@ -664,21 +664,21 @@ const ProfileManagement = () => {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Admin Notes <span className="text-slate-400 font-normal">(optional)</span>
+                                <label className="block text-sm font-bold text-slate-700 mb-1.5">
+                                    Admin Notes <span className="text-slate-400 font-medium">(optional)</span>
                                 </label>
                                 <textarea
                                     value={grantNotes}
                                     onChange={(e) => setGrantNotes(e.target.value)}
                                     placeholder="Reason for granting unlocks..."
                                     rows={2}
-                                    className="input w-full resize-none"
+                                    className="input w-full resize-none border-slate-300 focus:ring-brand-indigo"
                                 />
                             </div>
 
-                            <div className="flex items-start gap-2 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-700/30 rounded-lg p-3">
+                            <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg p-3">
                                 <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                                <p className="text-xs text-amber-700 dark:text-amber-400">
+                                <p className="text-xs text-amber-700 font-medium">
                                     This adds unlocks directly without any payment. It will be tracked under "Approved without Payment" in the Subscriptions tab.
                                 </p>
                             </div>
@@ -687,7 +687,7 @@ const ProfileManagement = () => {
                         <div className="flex gap-3 mt-6">
                             <button
                                 onClick={() => setGrantModal(null)}
-                                className="flex-1 btn bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"
+                                className="flex-1 btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold"
                             >
                                 Cancel
                             </button>

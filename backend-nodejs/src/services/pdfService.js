@@ -92,7 +92,7 @@ const generateProfileHtml = (profile) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 www.vidhilikhit.com</span>
+                <span>🌐 remarriage.vidhilikhit.com</span>
             </div>
         </div>
 
@@ -111,6 +111,10 @@ const generateProfileHtml = (profile) => {
                     <div class="row">
                         <span class="label" style="width: 100px;">Marital Status:</span>
                         <span class="value" style="text-transform: capitalize;">${profile.maritalStatus || 'N/A'}</span>
+                    </div>
+                    <div class="row">
+                        <span class="label" style="width: 100px;">Children:</span>
+                        <span class="value" style="text-transform: capitalize;">${profile.children || 'No child'}</span>
                     </div>
                     <div class="row">
                         <span class="label" style="width: 100px;">Location:</span>
@@ -148,12 +152,10 @@ const generateProfileHtml = (profile) => {
             <div class="section">
                 <div class="section-title">Religious & Astrological</div>
                 <div class="grid">
+                    <div class="row"><span class="label">Religion:</span><span class="value">${profile.religion || 'N/A'}</span></div>
                     <div class="row"><span class="label">Caste:</span><span class="value">${profile.caste || 'N/A'}</span></div>
                     <div class="row"><span class="label">Sub Caste:</span><span class="value">${profile.subCaste || 'N/A'}</span></div>
-                    <div class="row"><span class="label">Gotra:</span><span class="value">${profile.gotra || 'N/A'}</span></div>
-                    <div class="row"><span class="label">Rashi:</span><span class="value">${profile.rashi || 'N/A'}</span></div>
-                    <div class="row"><span class="label">Nakshatra:</span><span class="value">${profile.nakshatra || 'N/A'}</span></div>
-                    <div class="row"><span class="label">Nadi:</span><span class="value">${profile.nadi || 'N/A'}</span></div>
+                    <div class="row"><span class="label">Intercaste Marriage:</span><span class="value">${profile.readyForIntercaste ? 'Ready' : 'Not Ready'}</span></div>
                 </div>
             </div>
 
@@ -188,7 +190,7 @@ const generateProfileHtml = (profile) => {
 
         <div class="footer">
             <div style="margin-bottom: 4px;">Generated on ${format(new Date(), 'dd/MM/yyyy HH:mm')}</div>
-            <div>VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit www.vidhilikhit.com</div>
+            <div>VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit remarriage.vidhilikhit.com</div>
         </div>
     </body>
     </html>
@@ -281,7 +283,13 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
         const agHeight = `${p.age ? p.age + ' yrs' : 'N/A'}\n${p.height || 'N/A'}`;
         const dobTime = `${formatDate(p.dateOfBirth)}\n${formatTime12Hour(p.timeOfBirth)}\n${agHeight}`;
 
-        const astro = `Gotra: ${p.gotra || 'N/A'}\nRashi: ${p.rashi || 'N/A'}\nNakshatra: ${p.nakshatra || 'N/A'}\nNadi: ${p.nadi || 'N/A'}`;
+        const astro = `Religion: ${p.religion || 'N/A'}\nCaste: ${p.caste || 'N/A'}\nSub Caste: ${p.subCaste || 'N/A'}`;
+
+        const formatMaritalStatus = (status) => {
+            if (!status) return 'N/A';
+            return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+        };
+        const maritalChildren = `Status: ${formatMaritalStatus(p.maritalStatus)}\nChildren: ${p.children || 'No child'}`;
 
         const prof = `${p.education || 'N/A'}\n${p.occupation || 'N/A'}\n${p.annualIncome || 'N/A'}`;
 
@@ -293,6 +301,7 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
                 <td><strong>${p.firstName || ''}</strong></td>
                 <td style="white-space: pre-line;">${dobTime}</td>
                 <td style="white-space: pre-line;">${astro}</td>
+                <td style="white-space: pre-line;">${maritalChildren}</td>
                 <td style="white-space: pre-line;">${prof}</td>
                 <td style="white-space: pre-line;">${loc}</td>
             </tr>
@@ -338,7 +347,7 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 www.vidhilikhit.com</span>
+                <span>🌐 remarriage.vidhilikhit.com</span>
             </div>
             <div class="filter-badge">${filterLabel} • ${profiles.length} Profile${profiles.length !== 1 ? 's' : ''}</div>
         </div>
@@ -349,10 +358,11 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
                 <tr>
                     <th style="width: 5%;">Sr.</th>
                     <th style="width: 15%;">First Name</th>
-                    <th style="width: 20%;">DOB, Time, Age & Height</th>
-                    <th style="width: 20%;">Gotra, Rashi, Nakshatra, Nadi</th>
-                    <th style="width: 20%;">Edu, Occ & Income</th>
-                    <th style="width: 20%;">Location (Current & Job)</th>
+                    <th style="width: 16%;">DOB, Time, Age & Height</th>
+                    <th style="width: 16%;">Religion, Caste & Sub Caste</th>
+                    <th style="width: 16%;">Marital Status & Children</th>
+                    <th style="width: 16%;">Edu, Occ & Income</th>
+                    <th style="width: 16%;">Location (Current & Job)</th>
                 </tr>
             </thead>
             <tbody>
@@ -360,7 +370,7 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
             </tbody>
         </table>
 
-        <div class="doc-footer">VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit www.vidhilikhit.com</div>
+        <div class="doc-footer">VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit remarriage.vidhilikhit.com</div>
     </body>
     </html>
     `;
@@ -446,7 +456,13 @@ const generateAdminProfilesHtml = (profiles, community, gender) => {
         const agHeight = `${p.age ? p.age + ' yrs' : 'N/A'}\n${p.height || 'N/A'}`;
         const dobTime = `${formatDate(p.dateOfBirth)}\n${formatTime12Hour(p.timeOfBirth)}\n${agHeight}`;
 
-        const astro = `Gotra: ${p.gotra || 'N/A'}\nRashi: ${p.rashi || 'N/A'}\nNakshatra: ${p.nakshatra || 'N/A'}\nNadi: ${p.nadi || 'N/A'}`;
+        const astro = `Religion: ${p.religion || 'N/A'}\nCaste: ${p.caste || 'N/A'}\nSub Caste: ${p.subCaste || 'N/A'}`;
+
+        const formatMaritalStatus = (status) => {
+            if (!status) return 'N/A';
+            return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+        };
+        const maritalChildren = `Status: ${formatMaritalStatus(p.maritalStatus)}\nChildren: ${p.children || 'No child'}`;
 
         const prof = `${p.education || 'N/A'}\n${p.occupation || 'N/A'}\n${p.annualIncome || 'N/A'}`;
 
@@ -458,6 +474,7 @@ const generateAdminProfilesHtml = (profiles, community, gender) => {
                 <td><strong>${p.firstName || ''}</strong></td>
                 <td style="white-space: pre-line;">${dobTime}</td>
                 <td style="white-space: pre-line;">${astro}</td>
+                <td style="white-space: pre-line;">${maritalChildren}</td>
                 <td style="white-space: pre-line;">${prof}</td>
                 <td style="white-space: pre-line;">${loc}</td>
                 <td style="white-space: pre-line;"><strong>${p.contactNumber || 'N/A'}</strong><br>${p.postalAddress || 'N/A'}</td>
@@ -507,7 +524,7 @@ const generateAdminProfilesHtml = (profiles, community, gender) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 www.vidhilikhit.com</span>
+                <span>🌐 remarriage.vidhilikhit.com</span>
             </div>
             <div>
                 <span class="admin-badge-header">ADMIN ONLY</span>
@@ -520,12 +537,13 @@ const generateAdminProfilesHtml = (profiles, community, gender) => {
             <thead>
                 <tr>
                     <th style="width: 5%;">Sr.</th>
-                    <th style="width: 15%;">First Name</th>
-                    <th style="width: 16%;">DOB, Time, Age & Height</th>
-                    <th style="width: 16%;">Gotra, Rashi, Nakshatra, Nadi</th>
-                    <th style="width: 16%;">Edu, Occ & Income</th>
-                    <th style="width: 16%;">Location (Current & Job)</th>
-                    <th style="width: 16%;">Contact & Address</th>
+                    <th style="width: 12%;">First Name</th>
+                    <th style="width: 14%;">DOB, Time, Age & Height</th>
+                    <th style="width: 14%;">Religion, Caste & Sub Caste</th>
+                    <th style="width: 14%;">Marital Status & Children</th>
+                    <th style="width: 14%;">Edu, Occ & Income</th>
+                    <th style="width: 13%;">Location (Current & Job)</th>
+                    <th style="width: 14%;">Contact & Address</th>
                 </tr>
             </thead>
             <tbody>

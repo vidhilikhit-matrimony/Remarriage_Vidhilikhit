@@ -75,14 +75,13 @@ async function migrateData() {
                 // Map marital status
                 let mStatus = oldProfile.marital_status ? oldProfile.marital_status.toLowerCase() : null;
                 const oldToNewStatusMap = {
-                    "single": "unmarried",
-                    "widowed": "widow",
-                    "separated": null
+                    "single": "separated",
+                    "widowed": "widow"
                 };
                 if (mStatus && oldToNewStatusMap[mStatus] !== undefined) {
                     mStatus = oldToNewStatusMap[mStatus];
                 }
-                if (!['unmarried', 'divorced', 'widow', 'widower'].includes(mStatus)) {
+                if (!['separated', 'divorced', 'widow', 'widower'].includes(mStatus)) {
                     mStatus = undefined;
                 }
 
@@ -105,12 +104,9 @@ async function migrateData() {
                     age: oldProfile.age || 20,
                     height: oldProfile.height,
                     birthPlace: birthPlace, // required in mongo
+                    religion: oldProfile.religion || 'Hindu',
                     caste: oldProfile.caste,
                     subCaste: oldProfile.sub_caste,
-                    gotra: oldProfile.gotra,
-                    rashi: oldProfile.rashi,
-                    nakshatra: oldProfile.nakshatra,
-                    nadi: oldProfile.nadi,
                     timeOfBirth: timeOfBirth,
                     education: oldProfile.education,
                     occupation: oldProfile.occupation,
