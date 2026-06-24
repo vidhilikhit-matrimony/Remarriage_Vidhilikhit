@@ -8,6 +8,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Deploy to EC2 using SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -16,31 +17,36 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /var/www
-            
-            # 1. If the new directory doesn't exist, clone the repo.
-            if [ ! -d "/var/www/Remarriage_Vidhilikhit" ]; then
-              echo "Cloning repository for the first time..."
-              # Assuming the repository is public or you have configured SSH keys on the EC2 instance for GitHub
-              sudo git clone https://github.com/vidhilikhit-matrimony/Remarriage_Vidhilikhit.git /var/www/Remarriage_Vidhilikhit
-              sudo chown -R ubuntu:ubuntu /var/www/Remarriage_Vidhilikhit
+            set -e
+
+            echo "Starting deployment..."
+
+            mkdir -p /var/www/Remarriage_Vidhilikhit
+
+            # Clone repository first time only
+            if [ ! -d "/var/www/Remarriage_Vidhilikhit/.git" ]; then
+              echo "Cloning repository..."
+              git clone https://github.com/vidhilikhit-matrimony/Remarriage_Vidhilikhit.git /var/www/Remarriage_Vidhilikhit
             fi
-            
-            # 2. Go to the project directory and pull latest code
+
             cd /var/www/Remarriage_Vidhilikhit
-            git reset --hard
-            git pull origin main
-            
-            # 3. Setup Backend
+
+            echo "Pulling latest code..."
+            git fetch origin
+            git reset --hard origin/main
+
+            echo "Installing backend dependencies..."
             cd backend-nodejs
             npm install
-            # Try to restart pm2, if it fails (not started yet), then start it.
-            pm2 restart vidhilikhit-backend || pm2 start src/app.js --name vidhilikhit-backend
-            
-            # 4. Setup Frontend
+
+            echo "Starting backend..."
+            pm2 delete vidhilikhit-backend || true
+            pm2 start src/app.js --name vidhilikhit-backend
+            pm2 save
+
+            echo "Building frontend..."
             cd ../frontend-react
             npm install
             npm run build
-            
-            # Note: Make sure your Nginx configuration points to:
-            # /var/www/Remarriage_Vidhilikhit/frontend-react/dist
+
+            echo "Deployment completed successfully."
