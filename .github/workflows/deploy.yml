@@ -35,6 +35,12 @@ jobs:
             git fetch origin
             git reset --hard origin/main
 
+            echo "Creating backend .env file..."
+            echo "${{ secrets.BACKEND_ENV }}" > backend-nodejs/.env
+
+            echo "Creating frontend .env file..."
+            echo "${{ secrets.FRONTEND_ENV }}" > frontend-react/.env
+
             echo "Installing backend dependencies..."
             cd backend-nodejs
             npm install
