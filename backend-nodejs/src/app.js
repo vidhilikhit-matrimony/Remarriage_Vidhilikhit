@@ -108,7 +108,7 @@ app.use(errorHandler);
 const createAdminUser = async () => {
     try {
         const existingAdmin = await User.findOne({ firstName: config.admin.firstName });
-        console.log("Existing admin: ", existingAdmin);
+        //console.log("Existing admin: ", existingAdmin);
         if (!existingAdmin) {
             await User.create({
                 username: config.admin.username,
