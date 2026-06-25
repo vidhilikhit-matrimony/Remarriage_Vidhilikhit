@@ -1,0 +1,74 @@
+{
+  "ceo.png": {
+    "s3Key": "static/images/ceo.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/images/ceo.webp",
+    "originalSize": 612251,
+    "compressedSize": 23856
+  },
+  "md.png": {
+    "s3Key": "static/images/md.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/images/md.webp",
+    "originalSize": 228594,
+    "compressedSize": 7826
+  },
+  "td.png": {
+    "s3Key": "static/images/td.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/images/td.webp",
+    "originalSize": 216435,
+    "compressedSize": 6280
+  },
+  "ajeet.png": {
+    "s3Key": "static/assets/ajeet.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/ajeet.webp",
+    "originalSize": 114534,
+    "compressedSize": 6170
+  },
+  "central_logo.png": {
+    "s3Key": "static/assets/central_logo.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/central_logo.webp",
+    "originalSize": 653954,
+    "compressedSize": 124852
+  },
+  "footer_bg.png": {
+    "s3Key": "static/assets/footer_bg.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/footer_bg.webp",
+    "originalSize": 488193,
+    "compressedSize": 25724
+  },
+  "hero.png": {
+    "s3Key": "static/assets/hero.jpg",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/hero.jpg",
+    "originalSize": 13057,
+    "compressedSize": 8801
+  },
+  "hero_wedding.png": {
+    "s3Key": "static/assets/hero_wedding.jpg",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/hero_wedding.jpg",
+    "originalSize": 807553,
+    "compressedSize": 96834
+  },
+  "payment-qr.jpeg": {
+    "s3Key": "static/assets/payment-qr.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/payment-qr.webp",
+    "originalSize": 173801,
+    "compressedSize": 29606
+  },
+  "vasudev.png": {
+    "s3Key": "static/assets/vasudev.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/vasudev.webp",
+    "originalSize": 336322,
+    "compressedSize": 12298
+  },
+  "vidhilikhit_book_cover.png": {
+    "s3Key": "static/assets/vidhilikhit_book_cover.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/vidhilikhit_book_cover.webp",
+    "originalSize": 1010302,
+    "compressedSize": 82448
+  },
+  "vidhilikhit_logo.png": {
+    "s3Key": "static/assets/vidhilikhit_logo.webp",
+    "s3Url": "https://matrimony-profile-image.s3.ap-south-1.amazonaws.com/static/assets/vidhilikhit_logo.webp",
+    "originalSize": 376322,
+    "compressedSize": 20288
+  }
+}

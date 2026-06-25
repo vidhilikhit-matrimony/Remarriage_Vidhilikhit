@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { getUnlockedProfiles } from '../services/profileService';
 import { User, Users, LockOpen, ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 export default function UnlockedProfiles() {
     const [profiles, setProfiles] = useState([]);

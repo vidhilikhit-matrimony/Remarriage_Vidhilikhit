@@ -5,8 +5,9 @@ import { toast } from 'sonner';
 import { Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { login as loginService } from '../services/authService';
 import { loginStart, loginSuccess, loginFailure } from '../redux/slices/authSlice';
-import LogoImg from '../assets/vidhilikhit_logo.png';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const LogoImg = getAssetUrl('/assets/vidhilikhit_logo.webp');
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 const Login = () => {
     const navigate = useNavigate();

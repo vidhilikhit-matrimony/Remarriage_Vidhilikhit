@@ -4,8 +4,9 @@ import { toast } from 'sonner';
 import { useSelector } from 'react-redux';
 import { QrCode, Upload, Check, Loader2, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
 import api from '../services/api';
-import qrCodeImg from '../assets/payment-qr.jpeg';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const qrCodeImg = getAssetUrl('/assets/payment-qr.webp');
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 
 const Payment = () => {

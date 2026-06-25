@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, MapPin, Mail, Phone, Clock } from 'lucide-react';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 const STYLES = `
 .bg-mandala-pattern {

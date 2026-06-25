@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home as HomeIcon, ArrowLeft } from 'lucide-react';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 const NotFound = () => {
     return (

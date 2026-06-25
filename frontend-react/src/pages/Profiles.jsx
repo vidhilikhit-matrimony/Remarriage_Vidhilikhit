@@ -6,7 +6,8 @@ import { getAllProfiles, getMyProfile } from '../services/profileService';
 import { logout } from '../redux/slices/authSlice';
 import { toast } from 'sonner';
 import SubscriptionWarningModal from '../components/SubscriptionWarningModal';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 
 // ─── Filter Config ─────────────────────────────────────────────

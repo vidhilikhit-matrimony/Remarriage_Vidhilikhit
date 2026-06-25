@@ -3,8 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { forgotPassword, resetPassword } from '../services/authService';
-import LogoImg from '../assets/vidhilikhit_logo.png';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const LogoImg = getAssetUrl('/assets/vidhilikhit_logo.webp');
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 const ForgotPassword = () => {
     const navigate = useNavigate();

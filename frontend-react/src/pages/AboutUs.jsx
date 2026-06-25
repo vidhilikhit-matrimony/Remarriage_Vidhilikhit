@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
-const S3_STATIC = import.meta.env.VITE_STATIC_S3_URL || '';
 
 const STYLES = `
 .bg-mandala-pattern {
@@ -58,7 +58,7 @@ const AboutUs = () => {
                     <div className="w-full relative">
                         <div className="absolute inset-0 bg-brand-indigo transform translate-x-4 translate-y-4 rounded-3xl -z-10 opacity-20"></div>
                         <img
-                            src={S3_STATIC ? `${S3_STATIC}/images/ceo.webp` : '/images/ceo.png'}
+                            src={getAssetUrl('/images/ceo.webp')}
                             alt="Mr. Vasudev B. Allagikar"
                             className="rounded-3xl w-full h-auto object-cover border border-slate-200 bg-brand-cream"
                         />
@@ -100,7 +100,7 @@ const AboutUs = () => {
                         <div className="bg-white p-6 rounded-3xl border border-slate-200 premium-shadow border-t-4 border-t-brand-rose text-center">
                             <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brand-cream">
                                 <img
-                                    src={S3_STATIC ? `${S3_STATIC}/images/md.webp` : '/images/md.png'}
+                                    src={getAssetUrl('/images/md.webp')}
                                     alt="Mr. Ankit Allagikar"
                                     className="w-full h-full object-cover"
                                 />
@@ -116,7 +116,7 @@ const AboutUs = () => {
                         <div className="bg-white p-6 rounded-3xl border border-slate-200 premium-shadow border-t-4 border-t-brand-teal text-center">
                             <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brand-cream">
                                 <img
-                                    src={S3_STATIC ? `${S3_STATIC}/images/td.webp` : '/images/td.png'}
+                                    src={getAssetUrl('/images/td.webp')}
                                     alt="Mr. Ajeet Allagikar"
                                     className="w-full h-full object-cover"
                                 />

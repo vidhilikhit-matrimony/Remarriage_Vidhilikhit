@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { toast } from 'sonner';
+import { getAssetUrl } from '../utils/assetUrl';
 import {
     ArrowLeft, Heart, MapPin, Briefcase, GraduationCap, Calendar, Ruler,
     Phone, Mail, Users, Star, Clock, Shield, Edit3, User, Loader2, Lock, LogOut,
@@ -10,7 +11,7 @@ import {
 import { logout, updateUser } from '../redux/slices/authSlice';
 import { getProfileById, unlockProfile, deleteProfile } from '../services/profileService';
 import { useConfirm } from '../components/ConfirmContext';
-import BgImg from '../assets/hero_wedding.png';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 
 
 const DetailRow = ({ icon: Icon, label, value, iconColor = 'text-brand-indigo', className = '' }) => {

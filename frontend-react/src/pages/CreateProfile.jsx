@@ -2,7 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'sonner';
-import BgImg from '../assets/hero_wedding.png';
+import { getAssetUrl } from '../utils/assetUrl';
+const BgImg = getAssetUrl('/assets/hero_wedding.jpg');
 import {
     User, Calendar, Ruler, Heart, BookOpen, Briefcase, MapPin,
     Users, Phone, FileText, Camera, ChevronRight, ChevronLeft, Check, Loader2, X

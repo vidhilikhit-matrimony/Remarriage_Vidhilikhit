@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../redux/slices/authSlice';
+import { getAssetUrl } from '../utils/assetUrl';
 import { 
   HelpCircle, 
   GraduationCap, 
@@ -33,12 +34,12 @@ import {
   Loader2
 } from 'lucide-react';
 import { toast } from 'sonner';
-import VasudevImg from '../assets/vasudev.png';
-import AjeetImg from '../assets/ajeet.png';
-import LogoImg from '../assets/vidhilikhit_logo.png';
-import BookCoverImg from '../assets/vidhilikhit_book_cover.png';
-import HeroBgImg from '../assets/hero_wedding.png';
-import CentralLogoImg from '../assets/central_logo.png';
+const VasudevImg = getAssetUrl('/assets/vasudev.webp');
+const AjeetImg = getAssetUrl('/assets/ajeet.webp');
+const LogoImg = getAssetUrl('/assets/vidhilikhit_logo.webp');
+const BookCoverImg = getAssetUrl('/assets/vidhilikhit_book_cover.webp');
+const HeroBgImg = getAssetUrl('/assets/hero_wedding.jpg');
+const CentralLogoImg = getAssetUrl('/assets/central_logo.webp');
 import { mockFaqs } from '../data/mockData';
 import { FaWhatsapp } from 'react-icons/fa';
 import { mockProfiles } from '../data/mockData';
