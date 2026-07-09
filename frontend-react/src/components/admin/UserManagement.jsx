@@ -277,16 +277,16 @@ const UserManagement = () => {
                     <thead className="bg-slate-50 text-slate-500 font-bold text-xs uppercase tracking-wider">
                         <tr>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
+                                className="px-6 py-3 whitespace-nowrap font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('name')}
                             >
                                 <div className="flex items-center">
                                     User {renderSortIcon('name')}
                                 </div>
                             </th>
-                            <th className="px-6 py-3 font-semibold">Role</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Role</th>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
+                                className="px-6 py-3 whitespace-nowrap font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('status')}
                             >
                                 <div className="flex items-center">
@@ -294,14 +294,14 @@ const UserManagement = () => {
                                 </div>
                             </th>
                             <th
-                                className="px-6 py-3 font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
+                                className="px-6 py-3 whitespace-nowrap font-semibold cursor-pointer hover:bg-slate-100 transition-colors"
                                 onClick={() => handleSort('joined')}
                             >
                                 <div className="flex items-center">
                                     Joined {renderSortIcon('joined')}
                                 </div>
                             </th>
-                            <th className="px-6 py-3 font-semibold text-right">Actions</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
@@ -320,13 +320,13 @@ const UserManagement = () => {
                         ) : (
                             users.map((user) => (
                                 <tr key={user._id} className="hover:bg-slate-50 transition-colors">
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 whitespace-nowrap">
                                         <div>
                                             <p className="font-bold text-slate-900">{user.firstName} {user.lastName}</p>
                                             <p className="text-sm text-slate-500 font-medium">{user.email}</p>
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 whitespace-nowrap">
                                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${user.role === 'admin'
                                             ? 'bg-violet-100 text-violet-800'
                                             : 'bg-brand-indigo/10 text-brand-indigo'
@@ -334,7 +334,7 @@ const UserManagement = () => {
                                             {user.role}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 whitespace-nowrap">
                                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${user.isActive
                                             ? 'bg-emerald-100 text-emerald-800'
                                             : 'bg-rose-100 text-rose-800'
@@ -342,10 +342,10 @@ const UserManagement = () => {
                                             {user.isActive ? 'Active' : 'Inactive'}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-slate-500 font-medium">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-medium">
                                         {new Date(user.createdAt).toLocaleDateString()}
                                     </td>
-                                    <td className="px-6 py-4 text-right">
+                                    <td className="px-6 py-4 whitespace-nowrap text-right">
                                         <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() => handleToggleStatus(user._id, user.isActive)}
@@ -425,7 +425,7 @@ const UserManagement = () => {
                                 </button>
                             </div>
                             <form onSubmit={handleCreateUser} className="p-4 space-y-4">
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-sm font-bold text-slate-700 mb-1">First Name</label>
                                         <input

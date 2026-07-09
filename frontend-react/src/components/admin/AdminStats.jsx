@@ -180,26 +180,26 @@ const AdminStats = () => {
                     <table className="w-full text-left text-sm whitespace-nowrap">
                         <thead className="bg-slate-50 text-slate-500">
                             <tr>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-xs">Caste</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-xs text-center">Male Profiles</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-xs text-center">Female Profiles</th>
-                                <th className="px-6 py-4 font-bold uppercase tracking-wider text-xs text-center">Total</th>
+                                <th className="px-6 py-4 whitespace-nowrap font-bold uppercase tracking-wider text-xs">Caste</th>
+                                <th className="px-6 py-4 whitespace-nowrap font-bold uppercase tracking-wider text-xs text-center">Male Profiles</th>
+                                <th className="px-6 py-4 whitespace-nowrap font-bold uppercase tracking-wider text-xs text-center">Female Profiles</th>
+                                <th className="px-6 py-4 whitespace-nowrap font-bold uppercase tracking-wider text-xs text-center">Total</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200">
                             {stats.casteStats && stats.casteStats.length > 0 ? (
                                 stats.casteStats.map((casteStat, i) => (
                                     <tr key={i} className="hover:bg-slate-50 transition-colors">
-                                        <td className="px-6 py-4 font-bold text-slate-900">
+                                        <td className="px-6 py-4 whitespace-nowrap font-bold text-slate-900">
                                             {casteStat.caste}
                                         </td>
-                                        <td className="px-6 py-4 text-center text-brand-indigo font-black">
+                                        <td className="px-6 py-4 whitespace-nowrap text-center text-brand-indigo font-black">
                                             {casteStat.male}
                                         </td>
-                                        <td className="px-6 py-4 text-center text-brand-rose font-black">
+                                        <td className="px-6 py-4 whitespace-nowrap text-center text-brand-rose font-black">
                                             {casteStat.female}
                                         </td>
-                                        <td className="px-6 py-4 text-center font-black text-slate-700">
+                                        <td className="px-6 py-4 whitespace-nowrap text-center font-black text-slate-700">
                                             {casteStat.total}
                                         </td>
                                     </tr>

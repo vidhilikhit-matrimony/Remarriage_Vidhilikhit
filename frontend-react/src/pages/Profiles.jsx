@@ -603,7 +603,7 @@ const Profiles = () => {
                 <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
             </div>
             {/* Top Bar */}
-            <div className="sticky top-0 z-30 shadow-sm bg-brand-cream/95 backdrop-blur-md border-b border-slate-200/50 overflow-hidden relative">
+            <div className="sticky top-0 z-30 shadow-sm bg-brand-cream/95 backdrop-blur-md border-b border-slate-200/50 relative">
                 {/* Header background photo watermark */}
                 <div className="absolute inset-0 pointer-events-none -z-10 opacity-[0.08] select-none">
                     <img src={BgImg} alt="" className="w-full h-full object-cover" />

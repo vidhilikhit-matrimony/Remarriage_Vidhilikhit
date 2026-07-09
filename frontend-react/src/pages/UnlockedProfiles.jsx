@@ -124,7 +124,7 @@ export default function UnlockedProfiles() {
                                             {profile.firstName || 'Member'} {profile.lastName}
                                         </h3>
 
-                                        <div className="grid grid-cols-2 gap-y-4 gap-x-2 text-sm text-slate-600 mt-auto">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-2 text-sm text-slate-600 mt-auto">
                                             <div className="flex flex-col truncate">
                                                 <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1">Age / Height</span>
                                                 <span className="font-semibold">{getAge(profile.dateOfBirth)} yrs, {profile.height || '—'}</span>

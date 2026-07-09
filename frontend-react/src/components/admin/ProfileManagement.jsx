@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Search, Trash2, Eye, Loader2, ChevronLeft, ChevronRight, CheckCircle, XCircle, UserPlus, X, Power, Gift, AlertTriangle } from 'lucide-react';
+import { Search, Trash2, Eye, Loader2, ChevronLeft, ChevronRight, CheckCircle, XCircle, UserPlus, X, Power, Gift, AlertTriangle, Edit } from 'lucide-react';
 import { useConfirm } from '../ConfirmContext';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../../services/api';
@@ -328,15 +328,15 @@ const ProfileManagement = () => {
                 <table className="w-full text-left">
                     <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
-                            <th className="px-6 py-3 font-semibold">Profile</th>
-                            <th className="px-6 py-3 font-semibold">Code</th>
-                            <th className="px-6 py-3 font-semibold">Status</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Profile</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Code</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Status</th>
                             {(viewMode === 'active' || viewMode === 'inactive' || viewMode === 'renew-required') && (
-                                <th className="px-6 py-3 font-semibold">Date</th>
+                                <th className="px-6 py-3 whitespace-nowrap font-semibold">Date</th>
                             )}
-                            <th className="px-6 py-3 font-semibold">Created By</th>
-                            <th className="px-6 py-3 font-semibold">Unlocks Left</th>
-                            <th className="px-6 py-3 font-semibold text-right">Actions</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Created By</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold">Unlocks Left</th>
+                            <th className="px-6 py-3 whitespace-nowrap font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
@@ -377,7 +377,7 @@ const ProfileManagement = () => {
 
                                             rows.push(
                                                 <tr key={`date-${dateStr}`} className="bg-slate-100 border-t border-slate-200">
-                                                    <td colSpan="6" className="px-6 py-3 text-sm font-semibold text-slate-700">
+                                                    <td colSpan="6" className="px-6 py-3 whitespace-nowrap text-sm font-semibold text-slate-700">
                                                         {dateStr !== 'Unknown Date'
                                                             ? `On ${dateStr}, ${countForDate} user${countForDate !== 1 ? 's' : ''} deleted their profile`
                                                             : `${countForDate} user${countForDate !== 1 ? 's' : ''} blocked/inactive with unknown date`
@@ -391,7 +391,7 @@ const ProfileManagement = () => {
 
                                      rows.push(
                                         <tr key={profile._id} className="hover:bg-slate-50 transition-colors">
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="flex items-center gap-3">
                                                     {profile.photos?.[0]?.url ? (
                                                         <img
@@ -410,10 +410,10 @@ const ProfileManagement = () => {
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 font-mono text-sm text-slate-600 font-bold">
+                                            <td className="px-6 py-4 whitespace-nowrap font-mono text-sm text-slate-600 font-bold">
                                                 {profile.profileCode}
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="flex gap-2">
                                                     <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${profile.isPublished
                                                         ? 'bg-green-100 text-green-800'
@@ -433,17 +433,17 @@ const ProfileManagement = () => {
                                                 </div>
                                             </td>
                                             {(viewMode === 'active' || viewMode === 'inactive' || viewMode === 'renew-required') && (
-                                                <td className="px-6 py-4 text-sm text-slate-500">
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                                                     {viewMode === 'inactive' && (profile.inactiveDate || profile.deletedAt)
                                                         ? new Date(profile.inactiveDate || profile.deletedAt).toLocaleDateString()
                                                         : new Date(profile.createdAt).toLocaleDateString()
                                                     }
                                                 </td>
                                             )}
-                                            <td className="px-6 py-4 text-sm text-slate-500">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                                                 {profile.userId?.email || 'N/A'}
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-4 whitespace-nowrap">
                                                 {editingUnlocks?.id === profile._id ? (
                                                     <div className="flex items-center gap-2">
                                                         <input
@@ -490,7 +490,7 @@ const ProfileManagement = () => {
                                                     </div>
                                                 )}
                                             </td>
-                                            <td className="px-6 py-4 text-right flex justify-end gap-2">
+                                            <td className="px-6 py-4 whitespace-nowrap text-right flex justify-end gap-2">
                                                 {/* Gift icon — only for active profiles */}
                                                 {profile.isActive && (
                                                     <button
@@ -523,6 +523,13 @@ const ProfileManagement = () => {
                                                         <Power className="w-4 h-4" />
                                                     )}
                                                 </button>
+                                                <Link
+                                                    to={`/create-profile?adminUserId=${profile.userId?._id || profile.userId}&firstName=${encodeURIComponent(profile.firstName || '')}&lastName=${encodeURIComponent(profile.lastName || '')}`}
+                                                    className="p-2 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors"
+                                                    title="Edit Profile"
+                                                >
+                                                    <Edit className="w-4 h-4" />
+                                                </Link>
                                                 <Link
                                                     to={`/profile/${profile._id}`}
                                                     className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"

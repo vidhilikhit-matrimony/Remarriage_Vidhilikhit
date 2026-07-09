@@ -128,7 +128,7 @@ const Register = () => {
                 {step === 1 ? (
                     /* Registration Form */
                     <form onSubmit={handleRegister} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block mt-2">
                                     First Name

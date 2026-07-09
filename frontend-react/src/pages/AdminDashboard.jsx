@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Shield, LayoutDashboard, Users, FileText, CreditCard, LogOut, FileDown } from 'lucide-react';
+import { Shield, LayoutDashboard, Users, FileText, CreditCard, LogOut, FileDown, Image as ImageIcon } from 'lucide-react';
 import { logout } from '../redux/slices/authSlice';
 import api from '../services/api';
 import AdminStats from '../components/admin/AdminStats';
@@ -12,6 +12,7 @@ import SubscriptionManagement from '../components/admin/SubscriptionManagement';
 import AdminPlanManagement from '../components/admin/AdminPlanManagement';
 
 import AdminReports from '../components/admin/AdminReports';
+import AdminGalleryManagement from '../components/admin/AdminGalleryManagement';
 
 const AdminDashboard = () => {
     const dispatch = useDispatch();
@@ -31,6 +32,7 @@ const AdminDashboard = () => {
         // { id: 'subscriptions', label: 'Subscriptions', icon: CreditCard },
         // { id: 'plans', label: 'Plans Setup', icon: CreditCard },
         { id: 'reports', label: 'Reports', icon: FileDown },
+        { id: 'gallery', label: 'Gallery', icon: ImageIcon },
     ];
 
     return (
@@ -60,12 +62,12 @@ const AdminDashboard = () => {
                 </div>
 
                 {/* Tabs */}
-                <div className="flex flex-wrap gap-2 mb-8 bg-white p-1.5 rounded-2xl border border-slate-100 shadow-sm w-fit">
+                <div className="flex overflow-x-auto whitespace-nowrap gap-2 mb-8 bg-white p-1.5 rounded-2xl border border-slate-100 shadow-sm w-full md:w-fit hide-scrollbar">
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${activeTab === tab.id
+                            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0 ${activeTab === tab.id
                                 ? 'bg-brand-indigo text-white shadow-md'
                                 : 'text-slate-500 hover:bg-slate-50 hover:text-brand-indigo'
                                 }`}
@@ -99,6 +101,7 @@ const AdminDashboard = () => {
                     {/* {activeTab === 'plans' && <AdminPlanManagement />} */}
 
                     {activeTab === 'reports' && <AdminReports />}
+                    {activeTab === 'gallery' && <AdminGalleryManagement />}
                 </div>
             </div>
 

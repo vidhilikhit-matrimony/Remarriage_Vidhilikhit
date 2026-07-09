@@ -87,3 +87,10 @@ export const getUnlockedProfiles = async () => {
 export const deleteProfile = async (id) => {
     return await api.delete(`/profiles/${id}`);
 };
+
+/**
+ * Get public profile stats (total, male, female)
+ */
+export const getPublicStats = async () => {
+    return await api.get('/profiles/stats');
+};

@@ -911,6 +911,29 @@ const deleteProfile = async (req, res, next) => {
     }
 };
 
+/**
+ * Get public profile stats (total, male, female counts)
+ * GET /api/profiles/stats
+ */
+const getPublicStats = async (req, res, next) => {
+    try {
+        const total = await Profile.countDocuments({ isActive: true, isDeleted: false });
+        const male = await Profile.countDocuments({ isActive: true, isDeleted: false, profileCode: { $regex: '^.{3}m', $options: 'i' } });
+        const female = await Profile.countDocuments({ isActive: true, isDeleted: false, profileCode: { $regex: '^.{3}f', $options: 'i' } });
+
+        res.status(200).json({
+            success: true,
+            data: {
+                total,
+                male,
+                female
+            }
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     createOrUpdateProfile,
     getMyProfile,
@@ -918,5 +941,6 @@ module.exports = {
     getUnlockedProfiles,
     getProfileById,
     unlockProfile,
-    deleteProfile
+    deleteProfile,
+    getPublicStats
 };

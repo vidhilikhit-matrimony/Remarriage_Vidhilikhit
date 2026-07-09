@@ -9,8 +9,12 @@ const {
     getProfileById,
     getUnlockedProfiles,
     unlockProfile,
-    deleteProfile
+    deleteProfile,
+    getPublicStats
 } = require('../controllers/profileController');
+
+// GET /api/profiles/stats — public stats
+router.get('/stats', getPublicStats);
 
 // GET /api/profiles/me — requires auth (must be before /:id)
 router.get('/me', authenticate, getMyProfile);

@@ -23,6 +23,7 @@ import HelpFaq from '../pages/HelpFaq';
 import PrivacyPolicy from '../pages/PrivacyPolicy';
 import TermsOfService from '../pages/TermsOfService';
 import SubscriptionWarningModal from '../components/SubscriptionWarningModal';
+import Gallery from '../pages/Gallery';
 
 // Protected Route Component
 export const ProtectedRoute = ({ children }) => {
@@ -141,6 +142,7 @@ const AppRouter = () => {
         <Route path="/help-faq" element={<HelpFaq />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/gallery" element={<Gallery />} />
 
         {/* Auth Routes */}
         <Route

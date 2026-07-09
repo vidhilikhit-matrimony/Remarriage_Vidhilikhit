@@ -44,7 +44,8 @@ import { mockFaqs } from '../data/mockData';
 import { FaWhatsapp } from 'react-icons/fa';
 import { mockProfiles } from '../data/mockData';
 import api from '../services/api';
-import { getAllProfiles } from '../services/profileService';
+import { getAllProfiles, getPublicStats } from '../services/profileService';
+import AllReligionsImg from '../assets/all-religions.png';
 
 const Header = ({ visitorCount }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -104,17 +105,19 @@ const Header = ({ visitorCount }) => {
             </div>
           </a>
 
-          {/* Visitor Count Badge */}
-          <div className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full bg-orange-50 border border-orange-100 text-primary-700 text-sm font-bold shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary-600 animate-pulse"></span>
-            Total Visitors: <span className="text-primary-800 font-extrabold">{visitorCount.toLocaleString()}</span>
-          </div>
-
            {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <nav className="flex items-center gap-8 text-[15px] font-bold text-slate-600">
+            <nav className="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm tracking-wide">
+              {visitorCount !== null && (
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-primary-600 text-[10px] font-bold tracking-wide normal-case">
+                  <Eye className="w-3 h-3" />
+                  <span className="text-slate-500">Total Visitors:</span>
+                  <span>{visitorCount}</span>
+                </span>
+              )}
               <a href="#home" className="hover:text-primary-600 transition-colors">Home</a>
               <a href="#profiles" className="hover:text-primary-600 transition-colors">Profiles</a>
+              <button onClick={() => navigate('/gallery')} className="hover:text-primary-600 transition-colors">Gallery</button>
               <a href="#about" className="hover:text-primary-600 transition-colors">Why Us</a>
               <a href="#about-us" className="hover:text-primary-600 transition-colors">About Us</a>
               <a href="#faqs" className="hover:text-primary-600 transition-colors">FAQ</a>
@@ -167,14 +170,18 @@ const Header = ({ visitorCount }) => {
       >
         <div className="px-6 py-8 flex flex-col gap-6">
           {/* Visitor Count Mobile */}
-          <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-orange-50 border border-orange-100 text-primary-700 text-xs font-bold shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></span>
-            Total Visitors: <span className="text-primary-800 font-extrabold">{visitorCount.toLocaleString()}</span>
-          </div>
+          {visitorCount !== null && (
+            <div className="flex items-center gap-2 py-2 px-3 rounded-xl bg-orange-50 border border-orange-200">
+              <Eye className="w-4 h-4 text-primary-600" />
+              <span className="text-xs font-bold text-slate-500">Total Visitors:</span>
+              <span className="text-sm font-extrabold text-primary-600">{visitorCount}</span>
+            </div>
+          )}
 
-          <nav className="flex flex-col gap-4 text-left">
+          <nav className="flex flex-col gap-5 pt-4">
             <a href="#home" className="text-base font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>Home</a>
             <a href="#profiles" className="text-base font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>Profiles</a>
+            <button onClick={() => { navigate('/gallery'); setMobileMenuOpen(false); }} className="text-base font-bold text-slate-900 text-left">Gallery</button>
             <a href="#about" className="text-base font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>Why Us</a>
             <a href="#about-us" className="text-base font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>About Us</a>
             <a href="#faqs" className="text-base font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
@@ -279,6 +286,21 @@ const HeroSlideshow = () => {
 
 const Hero = () => {
   const { isAuthenticated } = useSelector((state) => state.auth);
+  const [stats, setStats] = useState({ total: 0, male: 0, female: 0 });
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await getPublicStats();
+        if (response.success) {
+          setStats(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+      }
+    };
+    fetchStats();
+  }, []);
 
   return (
     <section 
@@ -360,21 +382,44 @@ const Hero = () => {
             {/* Stats Cards Row */}
             <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-700/60 max-w-lg">
               <div className="flex-1 min-w-[120px] bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 shadow-md text-left">
-                <div className="text-xl sm:text-2xl font-serif font-black text-[#f43f5e]">100%</div>
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Verified IDs</div>
+                <div className="text-xl sm:text-2xl font-serif font-black text-[#f43f5e]">{stats.total}+</div>
+                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Total Profiles</div>
               </div>
               <div className="flex-1 min-w-[120px] bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 shadow-md text-left">
-                <div className="text-xl sm:text-2xl font-serif font-black text-[#10b981]">Secure</div>
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Privacy Controls</div>
+                <div className="text-xl sm:text-2xl font-serif font-black text-[#10b981]">{stats.male}+</div>
+                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Male Profiles</div>
               </div>
               <div className="flex-1 min-w-[120px] bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 shadow-md text-left">
-                <div className="text-xl sm:text-2xl font-serif font-black text-[#f59e0b]">All</div>
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Faiths Welcome</div>
+                <div className="text-xl sm:text-2xl font-serif font-black text-[#f59e0b]">{stats.female}+</div>
+                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider mt-1">Female Profiles</div>
               </div>
             </div>
           </div>
 
-
+          {/* Right Column: All Religions Emblem */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end mt-12 lg:mt-0 relative z-10 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <div className="relative group w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-square">
+              {/* Decorative background glow */}
+              <div className="absolute -inset-2 bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-500 rounded-full blur-2xl opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-300 animate-spin-slow" style={{ animationDuration: '15s' }} />
+              
+              {/* Image container */}
+              <div className="relative h-full w-full bg-slate-900/50 backdrop-blur-sm rounded-full overflow-hidden border-[12px] border-white/5 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                <img 
+                  src={AllReligionsImg} 
+                  alt="All Religions, One Platform" 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out" 
+                />
+              </div>
+              
+              {/* Floating Badge */}
+              <div className="absolute -bottom-6 -right-6 lg:-bottom-8 lg:-right-8 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-300 hidden sm:block">
+                <div className="text-center">
+                  <div className="text-xl lg:text-2xl font-black font-serif text-white leading-none">ALL</div>
+                  <div className="text-[10px] uppercase tracking-widest text-amber-400 font-bold mt-1">Faiths Welcome</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
         </div>
       </div>
@@ -778,7 +823,7 @@ const ProfileSection = ({ searchFilters }) => {
                       <div className="space-y-3">
                         
                         {/* Stats Icons */}
-                        <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-slate-600">
                           <div className="flex items-center gap-1.5">
                             <span className="text-primary-600">🎂</span>
                             <span>{age} yrs {profile.height ? `• ${profile.height}` : ''}</span>
@@ -1230,10 +1275,12 @@ const BookFeaturedSection = () => {
               </a>
               
               <a 
-                href="#about-us"
+                href="https://vidhilikhit.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-slate-50 text-[#2563eb] font-bold rounded-xl border border-blue-200 transition-all duration-300"
               >
-                <span>Read Founders' Legacy</span>
+                <span>Visit Vidhilikhit</span>
               </a>
             </div>
 
@@ -1782,7 +1829,7 @@ const RegistrationModal = ({ isOpen, onClose }) => {
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="religion" className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Religion</label>
                         <select
@@ -1977,14 +2024,18 @@ const RegistrationModal = ({ isOpen, onClose }) => {
 };
 
 const Homepage = () => {
-  const [visitorCount, setVisitorCount] = useState(16057);
+  const [visitorCount, setVisitorCount] = useState(null);
 
   useEffect(() => {
     const initVisitors = async () => {
       try {
-        const incrementRes = await api.post('/visitors/increment');
-        if (incrementRes && incrementRes.success) {
-          setVisitorCount(incrementRes.count);
+        const alreadyVisited = sessionStorage.getItem('vl_visited');
+        if (!alreadyVisited) {
+          const incrementRes = await api.post('/visitors/increment');
+          if (incrementRes && incrementRes.success) {
+            setVisitorCount(incrementRes.count);
+            sessionStorage.setItem('vl_visited', '1');
+          }
         } else {
           const getRes = await api.get('/visitors');
           if (getRes && getRes.success) {
@@ -2006,25 +2057,6 @@ const Homepage = () => {
       </div>
       {/* Navigation Header */}
       <Header visitorCount={visitorCount} />
-
-      {/* Under Construction Banner */}
-      <div className="mt-[84px] bg-amber-50 border-b border-amber-200 text-amber-900 text-xs font-semibold relative z-20">
-        <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-2">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            🚧 <strong>Under Construction:</strong>
-          </span>
-          <span>This web application will be released soon. For any queries, please</span>
-          <a 
-            href="https://wa.me/918123656445" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="underline hover:text-amber-700 transition-colors font-extrabold"
-          >
-            contact us.
-          </a>
-        </div>
-      </div>
 
       {/* Hero Section */}
       <Hero />
