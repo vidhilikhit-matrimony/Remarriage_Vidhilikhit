@@ -249,7 +249,7 @@ const ProfileDetail = () => {
                             <span className="hidden sm:inline">Back</span>
                         </button>
 
-                        {user?.role === 'admin' && (
+                        {user?.isAdmin && (
                             <button
                                 onClick={() => navigate('/admin')}
                                 className="flex items-center gap-2 text-slate-500 hover:text-brand-indigo transition-colors font-bold text-xs uppercase tracking-wider group border-l border-slate-200 pl-4"
@@ -270,7 +270,7 @@ const ProfileDetail = () => {
                         </div>
 
                         {/* Download PDF Button */}
-                        {(isUnlocked || isOwner || user?.role === 'admin') && (
+                        {(isUnlocked || isOwner || user?.isAdmin) && (
                             <button
                                 onClick={handleDownloadPdf}
                                 disabled={isDownloading}
@@ -444,7 +444,7 @@ const ProfileDetail = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
                 {/* Owner Actions & Dashboard Banner / Admin Controls */}
-                {(isOwner || user?.role === 'admin') && (
+                {(isOwner || user?.isAdmin) && (
                     <div className="mb-8 p-1 rounded-3xl bg-brand-rose shadow-xl overflow-hidden">
                         <div className="bg-brand-cream rounded-[20px] p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
                             {/* Decorative background element */}
@@ -607,7 +607,7 @@ const ProfileDetail = () => {
 
                         {/* Contact details */}
                         <Section title="Contact Information" icon={Phone} iconColor="text-brand-teal">
-                            {isOwner || user?.role === 'admin' ? (
+                            {isOwner || user?.isAdmin ? (
                                 <>
                                     <DetailRow icon={Phone} label="Primary Contact" value={profile.contactNumber} iconColor="text-brand-teal" />
                                     <DetailRow icon={MapPin} label="Complete Address" value={profile.postalAddress} iconColor="text-brand-teal" />
