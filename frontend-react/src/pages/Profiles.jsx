@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Search, SlidersHorizontal, X, MapPin, Briefcase, GraduationCap, ChevronLeft, ChevronRight, User, Heart, Loader2, LogOut, LockOpen, Menu, Shield } from 'lucide-react';
 import { getAllProfiles, getMyProfile } from '../services/profileService';
 import { logout } from '../redux/slices/authSlice';
+import GlobalNotificationPopup from '../components/GlobalNotificationPopup';
 import { toast } from 'sonner';
 import SubscriptionWarningModal from '../components/SubscriptionWarningModal';
 import { getAssetUrl } from '../utils/assetUrl';
@@ -598,6 +599,7 @@ const Profiles = () => {
 
     return (
         <div className="min-h-screen border-t border-slate-100 pt-0 relative">
+            <GlobalNotificationPopup />
             {/* Elegant backdrop watermark/photo and background color */}
             <div className="absolute inset-0 -z-10 bg-brand-cream pointer-events-none select-none overflow-hidden">
                 <img src={BgImg} alt="" className="w-full h-full object-cover fixed opacity-[0.12]" />
