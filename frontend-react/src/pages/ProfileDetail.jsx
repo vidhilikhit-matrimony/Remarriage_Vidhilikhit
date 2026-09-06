@@ -336,7 +336,7 @@ const ProfileDetail = () => {
 
             {/* ─── Hero Banner ─── */}
             <div className="relative overflow-hidden">
-                {/* Remarriage photo background in detail page hero banner */}
+                {/* Marriage photo background in detail page hero banner */}
                 <div className="absolute inset-0 h-48 md:h-64 overflow-hidden bg-brand-cream">
                     <img src={BgImg} alt="Matrimony Background" className="w-full h-full object-cover opacity-25" />
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-cream/40 to-brand-cream"></div>
@@ -575,7 +575,7 @@ const ProfileDetail = () => {
 
                         {/* Community Details */}
                         <Section title="Community Details" icon={Star} iconColor="text-brand-yellow">
-                            <DetailRow icon={Star} label="Religion" value={profile.religion} iconColor="text-brand-yellow" />
+                            <DetailRow icon={Star} label="Religion" value={profile.religion || 'Hindu'} iconColor="text-brand-yellow" />
                             <DetailRow icon={Star} label="Caste" value={profile.caste} iconColor="text-brand-yellow" />
                             <DetailRow icon={Star} label="Sub-Caste" value={profile.subCaste} iconColor="text-brand-yellow" />
                             <DetailRow icon={Star} label="Ready for Intercaste" value={profile.readyForIntercaste ? 'Yes' : 'No'} iconColor="text-brand-yellow" />

@@ -30,7 +30,6 @@ const INITIAL_FORM = {
     firstName: '', lastName: '', dateOfBirth: '', gender: '', height: '',
     birthPlace: '',
     maritalStatus: '',
-    children: 'No child',
     religion: '',
     readyForIntercaste: false,
     caste: '', subCaste: '', gana: '', charana: '', timeOfBirth: '',
@@ -585,17 +584,13 @@ const CreateProfile = () => {
                     <FormField label="Height (In feet)" name="height" value={formData.height} onChange={handleChange} required icon={Ruler} placeholder="e.g. 5'8&quot;" />
                     <FormField label="Marital Status" name="maritalStatus" type="select" value={formData.maritalStatus} onChange={handleChange} required icon={Heart}
                         options={[
+                            { value: 'unmarried', label: 'Unmarried' },
                             { value: 'separated', label: 'Separated' },
                             { value: 'divorced', label: 'Divorced' },
                             { value: 'widow', label: 'Widow' },
                             { value: 'widower', label: 'Widower' }
                         ]} />
-                    <FormField label="Children" name="children" type="select" value={formData.children} onChange={handleChange} required icon={Users}
-                        options={[
-                            { value: 'No child', label: 'No child' },
-                            { value: 'only 1', label: 'only 1' },
-                            { value: '2 or more', label: '2 or more' }
-                        ]} />
+
                     <FormField label="Current Location" name="currentLocation" value={formData.currentLocation} onChange={handleChange} required icon={MapPin} placeholder="e.g. Bangalore, Karnataka" options={{ pattern: "^[A-Za-z\\s,]+$", title: "Only alphabets are allowed" }} />
                     <DropdownWithOther
                         label="Country"

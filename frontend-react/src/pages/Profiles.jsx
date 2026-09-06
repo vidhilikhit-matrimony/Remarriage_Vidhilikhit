@@ -50,19 +50,13 @@ const FILTER_CONFIG = {
     maritalStatus: {
         label: 'Marital Status',
         options: [
+            { value: 'unmarried', label: 'Unmarried' },
             { value: 'separated', label: 'Separated' },
             { value: 'divorced', label: 'Divorced' },
             { value: 'widow', label: 'Widow / Widower' }
         ]
     },
-    children: {
-        label: 'Children',
-        options: [
-            { value: 'No child', label: 'No child' },
-            { value: 'only 1', label: 'Only 1' },
-            { value: '2 or more', label: '2 or more' }
-        ]
-    },
+
     createdWithin: {
         label: 'Profile Age',
         options: [
@@ -103,6 +97,8 @@ const ProfileCard = ({ profile, onClick }) => {
     const education = profile.education || '';
     const location = profile.workingPlace || '';
     const maritalStatus = profile.maritalStatus || '';
+    const religion = profile.religion || 'Hindu';
+    const occupation = profile.occupation || 'Not specified';
 
     return (
         <div
@@ -145,7 +141,7 @@ const ProfileCard = ({ profile, onClick }) => {
                     </h3>
                     {age && (
                         <p className="text-[10px] font-bold text-brand-yellow drop-shadow-sm uppercase tracking-widest mt-0.5">
-                            {age} yrs • {maritalStatus}{profile.children ? ` • ${profile.children}` : ''}
+                            {age} yrs {caste ? ` • ${caste}` : ''}
                         </p>
                     )}
                 </div>
@@ -154,10 +150,17 @@ const ProfileCard = ({ profile, onClick }) => {
             {/* Info Body */}
             <div className="p-5 flex-1 flex flex-col justify-between text-left space-y-4">
                 <div className="grid grid-cols-1 gap-2 text-xs font-semibold text-slate-600">
-                    {caste && (
+                    
+                    {religion && (
                         <div className="flex items-center gap-2 truncate">
                             <Heart className="w-4 h-4 text-brand-rose flex-shrink-0" />
-                            <span className="truncate">{caste}</span>
+                            <span className="truncate">{religion}</span>
+                        </div>
+                    )}
+                    {occupation && (
+                        <div className="flex items-center gap-2 truncate">
+                            <Briefcase className="w-4 h-4 text-brand-indigo flex-shrink-0" />
+                            <span className="truncate">{occupation}</span>
                         </div>
                     )}
                     {education && (
@@ -475,7 +478,6 @@ const getInitialFilters = () => {
         ageMin: '',
         ageMax: '',
         maritalStatus: '',
-        children: '',
         createdWithin: '',
         workingPlace: ''
     };
@@ -581,7 +583,6 @@ const Profiles = () => {
             ageMin: '',
             ageMax: '',
             maritalStatus: '',
-            children: '',
             createdWithin: '',
             workingPlace: ''
         });

@@ -92,7 +92,7 @@ const generateProfileHtml = (profile) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 remarriage.vidhilikhit.com</span>
+                <span>🌐 vidhilikhit.com</span>
             </div>
         </div>
 
@@ -190,7 +190,7 @@ const generateProfileHtml = (profile) => {
 
         <div class="footer">
             <div style="margin-bottom: 4px;">Generated on ${format(new Date(), 'dd/MM/yyyy HH:mm')}</div>
-            <div>VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit remarriage.vidhilikhit.com</div>
+            <div>VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit vidhilikhit.com</div>
         </div>
     </body>
     </html>
@@ -347,7 +347,7 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 remarriage.vidhilikhit.com</span>
+                <span>🌐 vidhilikhit.com</span>
             </div>
             <div class="filter-badge">${filterLabel} • ${profiles.length} Profile${profiles.length !== 1 ? 's' : ''}</div>
         </div>
@@ -370,7 +370,7 @@ const generatePublicProfilesHtml = (profiles, community, gender) => {
             </tbody>
         </table>
 
-        <div class="doc-footer">VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit remarriage.vidhilikhit.com</div>
+        <div class="doc-footer">VidhiLikhit Matrimony — For queries call 8123656445, email support@vidhilikhit.com, or visit vidhilikhit.com</div>
     </body>
     </html>
     `;
@@ -524,7 +524,7 @@ const generateAdminProfilesHtml = (profiles, community, gender) => {
                 <span class="sep">|</span>
                 <span>✉ support@vidhilikhit.com</span>
                 <span class="sep">|</span>
-                <span>🌐 remarriage.vidhilikhit.com</span>
+                <span>🌐 vidhilikhit.com</span>
             </div>
             <div>
                 <span class="admin-badge-header">ADMIN ONLY</span>

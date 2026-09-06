@@ -46,7 +46,7 @@ const buildEmailHtml = (firstName) => `
 
     <!-- CTA Button -->
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${process.env.FRONTEND_URL || 'https://remarriage.vidhilikhit.com'}"
+      <a href="${process.env.FRONTEND_URL || 'https://vidhilikhit.com'}"
          style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; text-decoration: none;
                 padding: 14px 36px; border-radius: 8px; font-size: 16px; font-weight: 600; display: inline-block;">
         Visit Our Website →

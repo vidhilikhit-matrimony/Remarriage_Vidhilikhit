@@ -1,4 +1,4 @@
-// Mock Data for Remarriage Vidhilikhit
+// Mock Data for Vidhilikhit For All Caste
 
 export const mockProfiles = [
   {
@@ -144,7 +144,7 @@ export const mockSuccessStories = [
     id: 1,
     names: "Preeti & Rohan",
     types: "Both Divorced",
-    story: "After difficult divorces, both of us were highly hesitant to try again. Remarriage Vidhilikhit gave us a safe space. We connected over shared values, took our time, and today we are happily married, raising our lives together with absolute peace.",
+    story: "After difficult divorces, both of us were highly hesitant to try again. Vidhilikhit For All Caste gave us a safe space. We connected over shared values, took our time, and today we are happily married, raising our lives together with absolute peace.",
     imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
     date: "Married: Oct 2024"
   },
@@ -160,7 +160,7 @@ export const mockSuccessStories = [
     id: 3,
     names: "Amit & Priya",
     types: "Divorced & Single",
-    story: "Amit was divorced, while Priya had never been married before. Priya's family was initially skeptical about a second-marriage match, but after interacting on Remarriage Vidhilikhit and understanding Amit's maturity, they agreed. We are beautifully united.",
+    story: "Amit was divorced, while Priya had never been married before. Priya's family was initially skeptical about a second-marriage match, but after interacting on Vidhilikhit For All Caste and understanding Amit's maturity, they agreed. We are beautifully united.",
     imageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
     date: "Married: April 2025"
   }
@@ -169,8 +169,8 @@ export const mockSuccessStories = [
 export const mockFaqs = [
   {
     id: 1,
-    question: "How does Remarriage Vidhilikhit verify profiles?",
-    answer: "Every profile on Remarriage Vidhilikhit undergoes a strict multi-level verification. We check Government-issued Photo IDs, address proofs, and marital status declarations (including divorce decrees or death certificates for widowed members) to ensure only genuine, serious matches are active."
+    question: "How does Vidhilikhit For All Caste verify profiles?",
+    answer: "Every profile on Vidhilikhit For All Caste undergoes a strict multi-level verification. We check Government-issued Photo IDs, address proofs, and marital status declarations (including divorce decrees or death certificates for widowed members) to ensure only genuine, serious matches are active."
   },
   {
     id: 2,

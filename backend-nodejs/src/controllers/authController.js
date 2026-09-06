@@ -51,20 +51,21 @@ const enrichUserWithProfile = async (user, profile) => {
  */
 const register = async (req, res, next) => {
     try {
-        const { firstName, lastName, email, password, confirmPassword } = req.body;
+        const { firstName, lastName, email, password, phoneNumber } = req.body;
 
         // Validation
-        if (!firstName || !lastName || !email || !password || !confirmPassword) {
+        if (!firstName || !lastName || !email || !password || !phoneNumber) {
             return res.status(400).json({
                 success: false,
                 message: 'Please provide all required fields'
             });
         }
 
-        if (password !== confirmPassword) {
+        const phoneRegex = /^[6-9]\d{9}$/;
+        if (!phoneRegex.test(phoneNumber)) {
             return res.status(400).json({
                 success: false,
-                message: 'Passwords do not match'
+                message: 'Please provide a valid Indian mobile number'
             });
         }
 
@@ -124,19 +125,20 @@ const register = async (req, res, next) => {
  */
 const verifyOTP = async (req, res, next) => {
     try {
-        const { firstName, lastName, email, password, confirmPassword, otp } = req.body;
+        const { firstName, lastName, email, password, phoneNumber, otp } = req.body;
 
-        if (!firstName || !lastName || !email || !password || !confirmPassword || !otp) {
+        if (!firstName || !lastName || !email || !password || !phoneNumber || !otp) {
             return res.status(400).json({
                 success: false,
                 message: 'Please provide all required fields and OTP'
             });
         }
 
-        if (password !== confirmPassword) {
+        const phoneRegex = /^[6-9]\d{9}$/;
+        if (!phoneRegex.test(phoneNumber)) {
             return res.status(400).json({
                 success: false,
-                message: 'Passwords do not match'
+                message: 'Please provide a valid Indian mobile number'
             });
         }
 
@@ -189,6 +191,7 @@ const verifyOTP = async (req, res, next) => {
             firstName,
             lastName,
             email,
+            phoneNumber,
             hashedPassword: password,
             isVerified: true
         });

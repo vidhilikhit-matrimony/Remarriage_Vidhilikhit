@@ -73,9 +73,9 @@ const Login = () => {
             {/* Left Branding / Logo Outside the Box */}
             <div className="mb-8 lg:mb-0 text-center animate-fade-in flex flex-col items-center justify-center z-10">
                 <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-brand-rose/20 mb-4">
-                    <img src={LogoImg} alt="Remarriage Vidhilikhit Logo" className="w-20 sm:w-24 h-auto object-contain hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1" />
+                    <img src={LogoImg} alt="Vidhilikhit For All Caste Logo" className="w-20 sm:w-24 h-auto object-contain hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white mt-2 tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">Remarriage Vidhilikhit</h2>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white mt-2 tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">Vidhilikhit For All Caste</h2>
                 <p className="text-slate-200 font-semibold text-sm sm:text-base mt-2.5 text-center drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">Find your perfect match.</p>
             </div>
 

@@ -88,7 +88,7 @@ const Header = ({ visitorCount }) => {
             <div className="relative">
               <img 
                 src={LogoImg} 
-                alt="Remarriage Vidhilikhit" 
+                alt="Vidhilikhit For All Caste" 
                 className="w-10 h-10 rounded-xl object-contain shadow-sm bg-white p-0.5 border border-slate-100 group-hover:scale-105 transition-transform" 
               />
               <span className="absolute -top-1 -right-1.5 bg-[#fbbf24] text-[#1e40af] text-[7px] font-black px-1 py-0.5 rounded-full border border-white leading-none shadow-sm">
@@ -97,7 +97,7 @@ const Header = ({ visitorCount }) => {
             </div>
             <div className="flex flex-col text-left">
               <span className="font-serif font-black text-lg sm:text-xl tracking-tight text-[#1e40af] leading-none">
-                Remarriage Vidhilikhit
+                Vidhilikhit For All Caste
               </span>
               <span className="text-[8px] sm:text-[9px] uppercase font-black tracking-widest text-[#e15252] mt-1">
                 A BRIGHT RAY OF HOPE
@@ -257,13 +257,13 @@ const HeroSlideshow = () => {
         </div>
       ))}
 
-      {/* Floating Remarriage VidhiLikhit text badge INSIDE the photo */}
+      {/* Floating VidhiLikhit For All Caste text badge INSIDE the photo */}
       <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-[85%] bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl border border-orange-100 text-center transition-all group-hover:scale-105 duration-300">
         <h4 className="font-serif font-black text-lg text-primary-600 tracking-wide">
-          Remarriage VidhiLikhit
+          VidhiLikhit For All Caste
         </h4>
         <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mt-1">
-          A Bright Ray of Hope for Second Beginnings
+          A Bright Ray of Hope for Everyone
         </p>
       </div>
 
@@ -339,7 +339,7 @@ const Hero = () => {
 
             {/* Paragraph */}
             <p className="text-base sm:text-lg text-slate-300 font-medium leading-relaxed max-w-xl">
-              Uniting hearts with trust, respect, and mutual understanding. Whether you are divorced, widowed, separated, or a single parent, <strong className="text-white font-black">Remarriage Vidhilikhit</strong> is open to all communities and religions, helping you find your true companion.
+              Uniting hearts with trust, respect, and mutual understanding. Whether you are divorced, widowed, separated, or a single parent, <strong className="text-white font-black">Vidhilikhit For All Caste</strong> is open to all communities and religions, helping you find your true companion.
             </p>
 
             {/* Buttons */}
@@ -502,9 +502,9 @@ const SuccessMilestones = () => {
             <div className="absolute -left-[41px] sm:-left-[57px] top-1 w-5 h-5 rounded-full bg-primary-600 border-4 border-white shadow-sm ring-1 ring-primary-600" />
             <div className="space-y-2">
               <span className="text-primary-700 text-xs font-bold tracking-widest uppercase">2025 - Present</span>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-slate-900">Dedicated Remarriage Platform</h3>
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-slate-900">Dedicated Platform For All Caste</h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
-                Recognizing that endings can be beautiful beginnings, we scaled our platform to serve all religions and communities with a dedicated remarriage portal. Designed with empathetic filters for divorced, widowed, separated, and single parents to find companionship with respect.
+                Recognizing that endings can be beautiful beginnings, we scaled our platform to serve all religions and communities with a dedicated portal for all castes. Designed with empathetic filters for divorced, widowed, separated, and single parents to find companionship with respect.
               </p>
             </div>
           </div>
@@ -518,9 +518,8 @@ const SuccessMilestones = () => {
 
 const ProfileSection = ({ searchFilters }) => {
   const [genderFilter, setGenderFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
+  const [ageRangeFilter, setAgeRangeFilter] = useState('All');
   const [religionFilter, setReligionFilter] = useState('All');
-  const [childrenFilter, setChildrenFilter] = useState('All');
   const scrollRef = useRef(null);
   const { isAuthenticated } = useSelector((state) => state.auth);
   const navigate = useNavigate();
@@ -544,9 +543,7 @@ const ProfileSection = ({ searchFilters }) => {
   useEffect(() => {
     if (searchFilters) {
       if (searchFilters.lookingFor) setGenderFilter(searchFilters.lookingFor === 'Bride' ? 'Bride' : 'Groom');
-      if (searchFilters.maritalStatus) setStatusFilter(searchFilters.maritalStatus);
       if (searchFilters.religion) setReligionFilter(searchFilters.religion);
-      if (searchFilters.hasChildren) setChildrenFilter(searchFilters.hasChildren);
     }
   }, [searchFilters]);
 
@@ -561,8 +558,11 @@ const ProfileSection = ({ searchFilters }) => {
         if (genderFilter !== 'All') {
           queryParams.gender = genderFilter === 'Bride' ? 'Female' : 'Male';
         }
-        if (statusFilter !== 'All') {
-          queryParams.maritalStatus = statusFilter.toLowerCase();
+        if (ageRangeFilter !== 'All') {
+          if (ageRangeFilter === '18-25') { queryParams.ageMin = 18; queryParams.ageMax = 25; }
+          else if (ageRangeFilter === '26-35') { queryParams.ageMin = 26; queryParams.ageMax = 35; }
+          else if (ageRangeFilter === '36-45') { queryParams.ageMin = 36; queryParams.ageMax = 45; }
+          else if (ageRangeFilter === '46+') { queryParams.ageMin = 46; }
         }
         if (religionFilter !== 'All') {
           queryParams.religion = religionFilter;
@@ -580,25 +580,14 @@ const ProfileSection = ({ searchFilters }) => {
     };
 
     fetchProfiles();
-  }, [genderFilter, statusFilter, religionFilter]);
+  }, [genderFilter, ageRangeFilter, religionFilter]);
 
-  const filteredProfiles = useMemo(() => {
-    return profiles.filter(profile => {
-      let matchChildren = true;
-      if (childrenFilter === 'None') {
-        matchChildren = !profile.children || profile.children.toLowerCase().includes('none');
-      } else if (childrenFilter === 'Yes') {
-        matchChildren = profile.children && !profile.children.toLowerCase().includes('none');
-      }
-      return matchChildren;
-    });
-  }, [profiles, childrenFilter]);
+  const filteredProfiles = profiles;
 
   const resetFilters = () => {
     setGenderFilter('All');
-    setStatusFilter('All');
+    setAgeRangeFilter('All');
     setReligionFilter('All');
-    setChildrenFilter('All');
   };
 
   const scrollLeft = () => {
@@ -626,7 +615,7 @@ const ProfileSection = ({ searchFilters }) => {
             Explore Verified Profiles
           </h2>
           <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-            Connect with genuine, serious matches looking for a second beginning in life. Every profile is manually checked for safety, respect, and authenticity.
+            Connect with genuine, serious matches looking for a companion in life. Every profile is manually checked for safety, respect, and authenticity.
           </p>
         </div>
 
@@ -654,45 +643,27 @@ const ProfileSection = ({ searchFilters }) => {
               </div>
             </div>
 
-            {/* Marital Status Filter */}
+            {/* Age Range Filter */}
             <div>
-              <span className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Status</span>
+              <span className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Age</span>
               <div className="inline-flex rounded-xl bg-slate-100 p-1">
-                {['All', 'Divorced', 'Widowed'].map((status) => (
+                {['All', '18-25', '26-35', '36-45', '46+'].map((ageRange) => (
                   <button
-                    key={status}
-                    onClick={() => setStatusFilter(status)}
+                    key={ageRange}
+                    onClick={() => setAgeRangeFilter(ageRange)}
                     className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                      statusFilter === status 
+                      ageRangeFilter === ageRange 
                         ? 'bg-primary-600 text-white shadow-sm' 
                         : 'text-slate-600 hover:text-primary-600'
                     }`}
                   >
-                    {status === 'All' ? 'All' : status === 'Divorced' ? 'Divorced' : 'Widowed'}
+                    {ageRange}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Children Filter */}
-            <div>
-              <span className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Children</span>
-              <div className="inline-flex rounded-xl bg-slate-100 p-1">
-                {['All', 'Yes', 'None'].map((child) => (
-                  <button
-                    key={child}
-                    onClick={() => setChildrenFilter(child)}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                      childrenFilter === child 
-                        ? 'bg-primary-600 text-white shadow-sm' 
-                        : 'text-slate-600 hover:text-primary-600'
-                    }`}
-                  >
-                    {child === 'All' ? 'All' : child === 'Yes' ? 'Has Kids' : 'No Kids'}
-                  </button>
-                ))}
-              </div>
-            </div>
+
 
           </div>
 
@@ -813,7 +784,7 @@ const ProfileSection = ({ searchFilters }) => {
                           {displayName}
                         </h3>
                         <p className="text-[10px] font-bold text-orange-400 drop-shadow-sm uppercase tracking-widest mt-0.5">
-                          {capitalize(maritalStatus)}{profile.children ? ` • ${profile.children}` : ''}
+                          {age} yrs {caste ? ` • ${caste}` : ''}
                         </p>
                       </div>
                     </div>
@@ -1074,10 +1045,10 @@ const WhyChooseUs = () => {
             <Star className="w-4 h-4 fill-current" /> Trusted Since 2017
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-black text-slate-900 tracking-tight leading-tight">
-            Designed for Second Beginnings
+            Designed For Everyone
           </h2>
           <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed">
-            Finding a partner after divorce or loss requires an approach built on transparency, safety, and mutual understanding. Here is how we make it secure.
+            Finding a partner requires an approach built on transparency, safety, and mutual understanding. Here is how we make it secure.
           </p>
         </div>
 
@@ -1120,7 +1091,7 @@ const WhyChooseUs = () => {
             </div>
             <h3 className="text-lg font-serif font-bold text-slate-900 mb-3">Transition Guidance</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Transitioning into a remarriage involves deep emotional care. Access specialized relationship counseling to help you and your children adapt.
+              Transitioning into a marriage involves deep emotional care. Access specialized relationship counseling to help you and your children adapt.
             </p>
           </div>
 
@@ -1134,7 +1105,7 @@ const WhyChooseUs = () => {
               A Trusted Registry Grounded in Community Support
             </h3>
             <p className="text-base text-slate-300 leading-relaxed">
-              Registered in 2017, Remarriage Vidhilikhit represents a sacred bridge of hope. We bring modern secure technology and deep respect for cultural and religious values together to deliver a safe matchmaking environment.
+              Registered in 2017, Vidhilikhit For All Caste represents a sacred bridge of hope. We bring modern secure technology and deep respect for cultural and religious values together to deliver a safe matchmaking environment.
             </p>
           </div>
           <div className="shrink-0 flex flex-col items-center justify-center bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/10 text-center w-full lg:w-auto relative z-10">
@@ -1191,7 +1162,7 @@ const BookFeaturedSection = () => {
             <div className="space-y-4">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-700 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 fill-current text-primary-600 animate-pulse" /> Remarriage Guide & Hope
+                <Sparkles className="w-3.5 h-3.5 fill-current text-primary-600 animate-pulse" /> Marriage Guide & Hope
               </div>
               
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-slate-900 tracking-tight leading-tight">
@@ -1320,7 +1291,7 @@ const AboutUs = () => {
                 Founded on <strong>12th January 2017</strong> and registered in Kalaburagi, Karnataka, VidhiLikhit Matrimony began as a humble initiative by <strong>Mr. Vasudev B. Allagikar</strong>, a devoted father with a noble vision — to create a platform where finding a compatible life partner could be simple, secure, and meaningful.
               </p>
               <p className="text-slate-655 text-sm sm:text-base leading-relaxed font-medium">
-                Originally established to serve the Brahmin community, VidhiLikhit Matrimony has expanded its services to the Lingayat community, and now, to **all religions and communities** through our specialized Remarriage platform, recognizing the shared importance of culture, family values, and new beginnings.
+                Originally established to serve the Brahmin community, VidhiLikhit Matrimony has expanded its services to the Lingayat community, and now, to **all religions and communities** through our specialized platform for all castes, recognizing the shared importance of culture, family values, and new beginnings.
               </p>
             </div>
 
@@ -1576,7 +1547,7 @@ const Footer = () => {
 
         {/* Bottom Banner */}
         <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500 gap-6">
-          <p className="font-medium">© {new Date().getFullYear()} Remarriage VidhiLikhit. All rights reserved.</p>
+          <p className="font-medium">© {new Date().getFullYear()} VidhiLikhit For All Caste. All rights reserved.</p>
           <div className="flex gap-4">
             <a 
               href="https://wa.me/918123656445" 
@@ -1698,7 +1669,7 @@ const RegistrationModal = ({ isOpen, onClose }) => {
                   Begin Your New Chapter
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-bold mt-1.5 uppercase tracking-wider">
-                  Remarriage VidhiLikhit is open to all faiths
+                  VidhiLikhit For All Caste is open to all faiths
                 </p>
               </div>
 
@@ -1795,7 +1766,7 @@ const RegistrationModal = ({ isOpen, onClose }) => {
                   </div>
                 )}
 
-                {/* Step 2: Remarriage & Religion Details */}
+                {/* Step 2: Marriage & Religion Details */}
                 {step === 2 && (
                   <div className="space-y-4 text-left">
                     <div>
@@ -2000,7 +1971,7 @@ const RegistrationModal = ({ isOpen, onClose }) => {
                   Registration Successful!
                 </h3>
                 <p className="text-sm text-slate-500 font-bold px-4">
-                  Welcome to <strong className="text-primary-600">Remarriage VidhiLikhit</strong>, {fullName || 'Member'}.
+                  Welcome to <strong className="text-primary-600">VidhiLikhit For All Caste</strong>, {fullName || 'Member'}.
                 </p>
               </div>
 

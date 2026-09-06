@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
-import { Mail, Lock, User, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, ArrowLeft, Phone } from 'lucide-react';
 import { register as registerService, verifyOTP as verifyOTPService } from '../services/authService';
 import { loginSuccess } from '../redux/slices/authSlice';
 import { getAssetUrl } from '../utils/assetUrl';
@@ -19,7 +19,7 @@ const Register = () => {
         lastName: '',
         email: '',
         password: '',
-        confirmPassword: ''
+        phoneNumber: ''
     });
     const [otp, setOtp] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -35,8 +35,9 @@ const Register = () => {
     const handleRegister = async (e) => {
         e.preventDefault();
 
-        if (formData.password !== formData.confirmPassword) {
-            toast.error('Passwords do not match');
+        const phoneRegex = /^[6-9]\d{9}$/;
+        if (!phoneRegex.test(formData.phoneNumber)) {
+            toast.error('Please enter a valid 10-digit Indian mobile number');
             return;
         }
 
@@ -103,9 +104,9 @@ const Register = () => {
             {/* Left Branding / Logo Outside the Box */}
             <div className="mb-8 lg:mb-0 text-center animate-fade-in flex flex-col items-center justify-center z-10">
                 <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-brand-rose/20 mb-4">
-                    <img src={LogoImg} alt="Remarriage Vidhilikhit Logo" className="w-20 sm:w-24 h-auto object-contain hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1" />
+                    <img src={LogoImg} alt="Vidhilikhit For All Caste Logo" className="w-20 sm:w-24 h-auto object-contain hover:scale-105 transition-transform duration-500 bg-white rounded-xl p-1" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white mt-2 tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">Remarriage Vidhilikhit</h2>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-white mt-2 tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">Vidhilikhit For All Caste</h2>
                 <p className="text-slate-200 font-semibold text-sm sm:text-base mt-2.5 text-center drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">Find your perfect match.</p>
             </div>
 
@@ -203,16 +204,17 @@ const Register = () => {
 
                         <div>
                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block mt-2">
-                                <Lock className="w-4 h-4 inline mr-2 text-slate-400" />
-                                Confirm Password
+                                <Phone className="w-4 h-4 inline mr-2 text-slate-400" />
+                                Phone Number
                             </label>
                             <input
-                                type="password"
-                                name="confirmPassword"
-                                value={formData.confirmPassword}
+                                type="tel"
+                                name="phoneNumber"
+                                value={formData.phoneNumber}
                                 onChange={handleChange}
                                 className="w-full px-4 py-3 text-sm font-semibold border border-slate-200 bg-slate-50 rounded-xl focus:border-brand-rose focus:bg-white focus:ring-2 focus:ring-brand-rose/20 outline-none transition-all text-slate-800"
-                                placeholder="Confirm"
+                                placeholder="10-digit mobile number"
+                                maxLength={10}
                                 required
                             />
                         </div>
